@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام حجز استوديو الهواء والإنتاج 2027 — قناة القاهرة (الثالثة)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --font-ar: 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'Geeza Pro', 'Arial', sans-serif;
+    }
+    body {
+      font-family: var(--font-ar);
+      background-color: #f5efe6;
+      color: #2c1e16;
+    }
+    .tab-btn.active {
+      background-color: #f5efe6;
+      color: #3e2723;
+      box-shadow: 0 2px 6px rgba(62, 39, 35, 0.25);
+    }
+    .studio-pill.active {
+      background-color: #4e342e;
+      color: #fffdf9;
+      border-color: #4e342e;
+    }
+    .timeline-track {
+      position: relative;
+      height: 58px;
+      background: repeating-linear-gradient(
+        to left,
+        #fffdf9 0%,
+        #fffdf9 6.25%,
+        #f5efe6 6.25%,
+        #f5efe6 12.5%
+      );
+      border: 1px solid #d7c5b2;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .timeline-block {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      line-height: 1.25;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .tab-btn, .studio-pill, button, select {
+      white-space: nowrap;
+    }
+    .timeline-block:hover {
+      transform: translateY(-1px);
+      z-index: 20;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+    .timeline-block.live {
+      background: linear-gradient(135deg, #9a3412, #7c2d12);
+      color: #fffdf9;
+      border: 1px solid #6c2710;
+    }
+    .timeline-block.production {
+      background: linear-gradient(135deg, #8d5524, #6d3f18);
+      color: #fffdf9;
+      border: 1px solid #5a3210;
+    }
+    .timeline-block.free-slot {
+      background: rgba(21, 128, 61, 0.12);
+      color: #14532d;
+      border: 1px dashed #16a34a;
+    }
+    .timeline-block.free-slot:hover {
+      background: rgba(21, 128, 61, 0.24);
+    }
+    .official-sheet {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #cbd5e1;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .official-table th,
+    .official-table td {
+      border: 1.5px solid #000000;
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .official-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+    }
+    .official-table tr.section-banner td {
+      background-color: #f1f5f9;
+      font-weight: 800;
+      text-decoration: underline;
+      font-size: 14px;
+      padding: 7px;
+    }
+    .official-table tr.empty-row td {
+      height: 26px;
+      border-top: 1px dotted #94a3b8;
+      border-bottom: 1px dotted #94a3b8;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .official-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="no-print bg-[#3e2723] text-[#fffdf9] shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div id="headerLogoBox" class="w-12 h-12 rounded-xl bg-black border border-[#c9a24b] flex items-center justify-center shadow-md shrink-0 overflow-hidden">
+          <img id="headerLogoImg" src="data:image/jpeg;base64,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" alt="شعار قناة القاهرة الثالثة" class="w-full h-full object-contain p-0.5" />
+          <i id="headerLogoFallback" data-lucide="tv" class="hidden w-5 h-5 text-[#c9a24b]"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight text-[#fffdf9]">
+            نظام حجز استوديو الهواء والإنتاج — 2027
+          </h1>
+          <p class="text-xs text-[#e6d7c3]">
+            الهيئة الوطنية للإعلام • قطاع القنوات الإقليمية • قناة القاهرة (الثالثة)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto">
+        <button id="btnWhatsappModal" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow shrink-0">
+          <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+          <span>لصق رسالة واتساب</span>
+        </button>
+        <button id="btnQuickAdd" class="bg-[#a16207] hover:bg-[#854d0e] text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition shadow shrink-0">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>حجز جديد</span>
+        </button>
+        <button id="btnExportCsv" class="bg-[#5d4037] hover:bg-[#6d4c41] text-[#fffdf9] text-xs sm:text-sm font-medium px-3 py-2 rounded-lg flex items-center gap-1.5 transition shrink-0" title="تصدير الشهر الحالي لملف إكسيل CSV">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#e6d7c3]"></i>
+          <span>تصدير الشهر (إكسيل)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-[#4e342e] border-t border-[#6d4c41]">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="tablist">
+          <button data-tab="daily" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#f5efe6] hover:bg-[#5d4037] transition flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+            <span>الجدول اليومي والفاضي</span>
+          </button>
+          <button data-tab="monthly" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#f5efe6] hover:bg-[#5d4037] transition flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span>التقويم الشهري 2027</span>
+          </button>
+          <button data-tab="print" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#f5efe6] hover:bg-[#5d4037] transition flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>كشف الحجز الرسمي</span>
+          </button>
+          <button data-tab="template" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-[#f5efe6] hover:bg-[#5d4037] transition flex items-center gap-1.5">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>ثوابت الهواء والإعدادات</span>
+          </button>
+        </nav>
+
+        <!-- Month & Date Quick Bar -->
+        <div class="flex items-center gap-2">
+          <select id="globalMonthSelect" class="bg-[#3e2723] border border-[#8d6e63] text-[#fffdf9] text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#d7c5b2]">
+          </select>
+          <div class="flex items-center bg-[#3e2723] border border-[#8d6e63] rounded-lg overflow-hidden">
+            <button id="btnPrevDay" class="px-2 py-1.5 hover:bg-[#5d4037] text-[#f5efe6] transition" title="اليوم السابق">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <input id="globalDateInput" type="date" min="2027-01-01" max="2027-12-31" class="bg-transparent text-[#fffdf9] text-xs sm:text-sm px-2 py-1 focus:outline-none" />
+            <button id="btnNextDay" class="px-2 py-1.5 hover:bg-[#5d4037] text-[#f5efe6] transition" title="اليوم التالي">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5">
+
+    <!-- TAB 1: DAILY VIEW -->
+    <section id="view-daily" class="space-y-5 no-print">
+      <!-- Day Banner + Studio Filter -->
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="dailyDayBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">الجمعة</span>
+            <h2 id="dailyDateTitle" class="text-lg sm:text-xl font-bold text-slate-900">1 يناير 2027</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            مواعيد الهواء محمّلة تلقائياً من جدول قناة القاهرة (ملف الإكسيل) • ساعات العمل اليومية: 08:00 ص – 12:00 م
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-600">تصفية الاستوديو:</span>
+          <div class="flex gap-1.5">
+            <button data-studio="ALL" class="studio-pill active px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 transition">الكل (S7 + S32)</button>
+            <button data-studio="S7" class="studio-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 transition">ستوديو 7 (S7)</button>
+            <button data-studio="S32" class="studio-pill px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 transition">ستوديو 32 (S32)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-4 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center shrink-0">
+            <i data-lucide="radio" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-medium">تصوير الهواء</div>
+            <div id="kpiLive" class="text-lg font-extrabold text-slate-900">0 ساعة</div>
+            <div id="kpiLiveCount" class="text-[11px] text-red-700 font-semibold">0 برامج</div>
+          </div>
+        </div>
+
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-4 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+            <i data-lucide="clapperboard" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-medium">حجوزات الإنتاج</div>
+            <div id="kpiProd" class="text-lg font-extrabold text-slate-900">0 ساعة</div>
+            <div id="kpiProdCount" class="text-[11px] text-blue-700 font-semibold">0 حجز</div>
+          </div>
+        </div>
+
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-4 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-medium">الأوقات الفاضية المتاحة</div>
+            <div id="kpiFree" class="text-lg font-extrabold text-emerald-700">0 ساعة</div>
+            <div id="kpiFreeSlots" class="text-[11px] text-emerald-700 font-semibold">0 فترة متاحة</div>
+          </div>
+        </div>
+
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-4 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="pie-chart" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-medium">نسبة الإشغال</div>
+            <div id="kpiOccupancy" class="text-lg font-extrabold text-slate-900">0%</div>
+            <div class="w-24 h-1.5 bg-slate-200 rounded-full mt-1 overflow-hidden">
+              <div id="kpiOccupancyBar" class="h-full bg-amber-500 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Timeline -->
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="gantt-chart" class="w-4 h-4 text-slate-600"></i>
+            <span>الخط الزمني للاستوديوهات (08:00 صباحاً – 24:00 منتصف الليل)</span>
+          </h3>
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#9a3412] inline-block"></span> هواء</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[#8d5524] inline-block"></span> إنتاج</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-200 border border-dashed border-emerald-600 inline-block"></span> فاضي (اضغط للحجز)</span>
+          </div>
+        </div>
+
+        <!-- Time Scale Axis -->
+        <div class="overflow-x-auto pb-2">
+          <div class="min-w-[1150px] space-y-3">
+            <div id="timelineAxis" class="grid grid-cols-16 text-[10px] text-slate-500 font-bold text-center" style="display:grid;grid-template-columns:repeat(16,1fr);">
+            </div>
+            <div id="timelineContainer" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Free Slots Finder -->
+      <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-bold text-emerald-900 flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
+            <span>الأوقات الفاضية المتاحة للحجز اليوم (أكثر من 15 دقيقة)</span>
+          </h3>
+          <span class="text-xs text-emerald-800">اضغط على أي فترة فاضية لحجزها فوراً</span>
+        </div>
+        <div id="freeSlotsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Bookings Tables (Split like the Official Form: Live vs Production) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Live Studio Bookings -->
+        <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] overflow-hidden">
+          <div class="bg-[#f8ebe4] border-b border-[#e2c6b6] px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+              <h3 class="font-bold text-[#7c2d12] text-sm sm:text-base">حجز استوديو الهواء (مواعيد البث المباشر)</h3>
+            </div>
+            <button data-quick-type="live" class="quick-add-type text-xs bg-[#9a3412] hover:bg-[#7c2d12] text-white px-2.5 py-1 rounded-lg font-semibold transition">
+              + إضافة هواء
+            </button>
+          </div>
+          <div id="liveListContainer" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <!-- Production Studio Bookings -->
+        <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] overflow-hidden">
+          <div class="bg-[#f4ece1] border-b border-[#dfd0bc] px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              <h3 class="font-bold text-[#5d4037] text-sm sm:text-base">حجز استوديو الإنتاج (تسجيل / بروفة / تصوير)</h3>
+            </div>
+            <button data-quick-type="production" class="quick-add-type text-xs bg-[#6d4c41] hover:bg-[#4e342e] text-white px-2.5 py-1 rounded-lg font-semibold transition">
+              + إضافة إنتاج
+            </button>
+          </div>
+          <div id="prodListContainer" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MONTHLY CALENDAR 2027 -->
+    <section id="view-monthly" class="hidden space-y-4 no-print">
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="monthlyTitle" class="text-lg sm:text-xl font-bold text-slate-900">يناير 2027</h2>
+          <p class="text-xs text-slate-500">اضغط على أي يوم لعرض الخط الزمني والأوقات الفاضية وتسجيل الحجوزات</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnPrevMonth" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold flex items-center gap-1">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i> الشهر السابق
+          </button>
+          <button id="btnNextMonth" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold flex items-center gap-1">
+            الشهر التالي <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Month Summary Strip -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-3 text-center">
+          <div class="text-xs text-slate-500">إجمالي برامج الهواء في الشهر</div>
+          <div id="monthKpiLive" class="text-lg font-extrabold text-red-700 mt-0.5">0</div>
+        </div>
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-3 text-center">
+          <div class="text-xs text-slate-500">حجوزات الإنتاج المسجلة</div>
+          <div id="monthKpiProd" class="text-lg font-extrabold text-blue-700 mt-0.5">0</div>
+        </div>
+        <div class="bg-[#fffdf9] rounded-xl border border-[#e5d8c8] p-3 text-center">
+          <div class="text-xs text-slate-500">متوسط الساعات الفاضية يومياً (S7)</div>
+          <div id="monthKpiFree" class="text-lg font-extrabold text-emerald-700 mt-0.5">0 س</div>
+        </div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-3 sm:p-4 overflow-x-auto">
+        <div class="min-w-[640px]">
+          <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-slate-600">
+            <div class="py-1.5 bg-slate-100 rounded-lg">السبت</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الأحد</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الإثنين</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الثلاثاء</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الأربعاء</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الخميس</div>
+            <div class="py-1.5 bg-slate-100 rounded-lg">الجمعة</div>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OFFICIAL PRINTABLE SHEET -->
+    <section id="view-print" class="hidden space-y-4">
+      <div class="no-print bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">معاينة وطباعة كشف الحجز الرسمي</h2>
+          <p class="text-xs text-slate-500">مطابق لنموذج كشف "حجز استوديو الهواء - الإنتاج" لقطاع القنوات الإقليمية</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="printStudioSelect" class="border border-slate-300 rounded-lg text-xs font-semibold px-2.5 py-2 bg-white">
+            <option value="ALL">جميع الاستوديوهات (S7 + S32)</option>
+            <option value="S7">ستوديو 7 (S7) فقط</option>
+            <option value="S32">ستوديو 32 (S32) فقط</option>
+          </select>
+          <button id="btnPrintSheet" class="bg-[#4e342e] hover:bg-[#3e2723] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg flex items-center gap-1.5 transition shadow">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>طباعة الكشف (A4)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Official Form -->
+      <div id="officialSheetContainer" class="print-only-container official-sheet p-6 sm:p-8 rounded-xl shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-right space-y-0.5 text-sm font-bold leading-relaxed">
+            <div>تليفزيون جمهورية مصر العربية</div>
+            <div>الهيئة الوطنية للإعلام</div>
+            <div>قطاع القنوات الإقليمية</div>
+            <div>القناة : <span id="sheetChannelName" class="underline decoration-dotted">قناة القاهرة (الثالثة)</span></div>
+            <div class="pt-1">إدارة التنسيق المركزي</div>
+          </div>
+          <div class="text-left text-xs text-slate-600 pt-1 flex flex-col items-end gap-1.5">
+            <img id="sheetLogoImg" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHAAb4DASIAAhEBAxEB/8QAHQABAAEFAQEBAAAAAAAAAAAAAAgCBAUGBwMJAf/EAFYQAAIBAgIEBwsGCggFAgcAAAACAwQFBhIBBxMiCBQyQlJUkxEVFlNWYnKSlLLSISMzY3N0JCUxNEFDZIKzwhcmNVFVYXGxGCc2RKI3g0aBocHR4vD/xAAcAQEAAQUBAQAAAAAAAAAAAAAABQEDBAYHAgj/xAA4EQACAQMCAwcBBwMEAwEAAAAAAQIDBBEFEgYhMRMUIkFRYXEyFSMzQlKBoWKxwRYkkdEHU4Lx/9oADAMBAAIRAxEAPwCGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKikrgAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVKvdPalppZ5khiXNJI2VVPFPynRtX9gamXvlVx7zL8z5pYuLiNCDlIuUqbqSwaVerVVWmo0Q1S7zLm7uj8hjmOw4os8N3trKy/PRrmjZTklZBJTzNDKrLIvK7pbsryNzDK6nutRdNluADLLAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKikylhtk1zuEVPTJpZtPK/wAijkopyfRFUm3hGWwTYu+datRKuWmi5XnMdOVdmqxryV5Jb2mhp7dQpS0y7i87zi6NQ1C8dxUaXRErRo9mgafj6wcZha6Uy78a/OecbgUyKskbK/J6JYtLqVCaaLtWmpxaOFMpQbVjqx97KpaiCPLTS/8Aixq7aDdKVSNaCnHoyGnFxeGUgA9nkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHpGuZlKpZB6U8Ek8yxxqzO3J0aDrOD7DHabf86v4TKvzmUxGrTDS91LxVxsvikbnHQNl5prWsajz7GD+SQs6P5pFqsY2ZdbIbI1ztDPwWuzGUvNiU7MKpgNZMVdrdDcaN6WdVyyc5uacfv8AbJrVcGpZlbR0G6Snddl0jX8aYeju9vZlX8JjX5ve5RN6TqKoz7OfRmLc0NyyupxdtAPapikimaOVcrpusp4sbbgimsFIAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFWUAG2YAwzJe7orS6NK0kWnNI3S80w2HbVUXi6RUECtmkb5dOjmkgMN2CnsVqioqf9H0jNzmInVtRjaUsJ+JmVbUO0ll9BHSrBGsMUezjjXKqrzT02RkNiU7FeiaNKq5PLJdRx5FjshszIbA1nWFfo7BZZGjkVauVdnCv8xdtqcriqqcOrPM5KMcsy2y80bLzTDat79HiCy5W/PYFyyrm5XnG07Erc0pW03Tn1RSE1JZRj9kNl5v7xkNiNgWO0aLjWTlOtTDOWHv1RxtmXdnVV/8jlxKOoo454WhljVo2Xezc44frKwtJYbo0kC5qOds0bdHzTcdE1LtodjPquhF3Vvt8UTSgVZSknzBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABcQozSZd78vNPHRoOwakMFcekXEVwhVoI92BHXlN0jHuruFpSdWfRFylSdSWEbHqpwYtjtK11ZGrVlSubeX6NTdlplVVUyXFsqjYHMry+ndVnUm+pPUqShHBjdgNgZLYBoMq5mYxoybfI9vCMBdquntlvlrKrKscK5mXNyiOWLr9Nf71LXTq2TkxJm5Km165sZd+K/vTb3bRRU2nKzaG5bHNc7HQtF01W1PtZrxP+xDXdfe9q6GbwrfKqw3iKup23VZdovSUkjZaylu9riuFGytFKub0SKedulpOi6nMYNZbsttr5fxfU6cu9zGK63pquqfaQXij/ItK+yW19DumwGy80ySwZlzKysrLmGwOeTm4yaZNdTG7AxuJLBS3q0y0NTGvzi7r5eSxsmw80bA9UridGanF4LbhuWGRIxJaqqzXae31S5ZImy+kYkkprbwat/sstVSQrx6BdorKvKXokcZImjbSrqysrZW0aTp2m30b2iprqupCXFF0pYPEFRSZxYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUugZTIWC1Vt6u0Ftt8LTVM7ZVXR/uUbUU2yqWXhGx6rsIVGLb+tOqZaSHK1Q/8AcpKWht1LR0sdHSw7OCNcsaqvJLfV7g6lwjYYqGCNWn3WqHy8pjY+LHMNe1rvlZ04PwL+fcnLS3VKHPqYvYDYGU2HmjYeaQCqYMsxewOYa8sXx2O1tZbe34dVx5ZGVvolOgawsQ0eE8Mz3Kp+l5MCdJiH98udVd7lPXVsjSTTNmZmNz4a0p159vVXJdCPva+1bV1LSZmbNmbNvco8CtuSUG+tkOD2ib5TxKl+QJ4KMkLqExkt2pXw7c5G4zAuamdv1q9E61sPNykLbTcaq210FZRzNDNC2ZXUlzqsxbS4xw3FWZlWujXLUxdFukaHxPpTpPvFFcvMmLK4Ulsl1M3sBsDJcWGwNMdbmSSeDF7DMuXpHC9f+BdNG+nEdtgVYW/OVReSxIji3mlvcLbDWUM9LVQrJBLHlkVuSyklpOqysaykvp8zHuKPaxa8yCrKUG9a2cFVmEcQSx7FuIytmp5ebpXomjyLlbuHWKVaFaCnB8ma/KLi8MpABcKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9F0Lp/KVSyCuJdOnTo0aOd/cSp4Per3vHZ1vl1h/GlSuaNW5UUZofBq1aeEFybEV4o2720jLsldfpXJTbBeauVeaaNxXrnZx7rRfPzf+CWsbXP3kjG7DpbzDYGU2A2BzhTJVw9DF7A8K6Sno6OWsrJFhgiVmkZmymbWJuiRu4TOsWnm2uELJPpbQjfhsqNu/Zkzo1hPUbhU10XV+iMevVVKOWcy1v41qcXYllqFkkWhg+bpo827l6X7xobFTNzSk7JSpQo01Th0Rr85ubyykAHo8AAAFS6crG4asMYVmD8SxXBN6mbKtTF4yM009FfKealKFWDhNZTPUJOLyifVlqqO722K4UMyzQTR5lZS62BG3gx4+W13RsL3ioy0NX+bO2ndjk6PokptkvN5PNOPa7p8tOuHDyfNM2C2rKrDPmYvYDYGU2I2JCKqZOGaRrGwdS4twzPbZ1Xb5c0Dsv0bEMsR2evsN2qLXcIdnPTtlZcv/kfQLYHIuEbq0XENjlxFbKPNdaSPNIqcqWNfeY3ThXW1Rqd2qvwvp7MwL223x3x6oiEC6mg0xPpjdWV15WjT+gt2Ol4IMpABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqylJUoAXQbvqkwJcMc4oit9MmWlRtDVUun9WnxGu4ds1dfrxS2m2QSVFXUyLHGi+cTt1Kav6bV/hBLdoVWuUzbWtn5WZuiQXEGtU9Lt20/G+SMyzt3Vnz6GcsNlo7Laaa122HY0kEeWNf5i82XmmR2SryeSfmzOLVriVWbnN82bEkksIsNgNkX+zMLjS/W3CeHau+XWZY4KZeTzpG5qqe7anOvUUKay2Uk1FNs5zwh9YC4Iws1LQyL35r12cK8rZLzmYhdVTyzyvNI7PJIzM7af06WM5rExVccY4nq75cZmkknlZkTTyUTmqa0dt0XSoaZbqC+p9Wa3dV3WnkpABLGMAAAAAAAAAXEEjxPokRsrJ8qtoJicG7WNHiywJY7nNmvNAuVdLfr4+kQ1M5g3EFxwxiKkvVqk0x1VM2bR5y85SL1jTIalbuk1z8n6f/pkW1d0Z5XQ+h+yGwMTqzxZbccYTpr1b5FzMvz6eLk5ymzbNTiV5RqW1V06iw08GyQmpRTRj9gfmw80yGzGzMZVXHmi40mRA4Tmq/TYLlpxRZ4W731bZp413tlIcFZd4+ld+s9DfLTU2u4QrJBUxtHIQP1v4AuGBMUzW6qjbibszUk67yyL6R1zhXXlf0+71X44/yiAvrV03uRobFJWxQbcRwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPaKNny5ec2UpjTMd14K+qpsW4hjxHd4dPea3y58rcmeReSv8AoY95d07OjKtV6IuU6bqS2o6twUNVi4btC4tvVO3fatX8GjZfoIel6THetkeyrGiqsaqqryVUq3Tg+ratV1G4daf7eyNmoUVSgoot9kNkXG6fi5c3KIxSyXi2ZMsckjZVWNczM3RIT8J3WW2MMR6bPaqjQ1kt7Mqsv6+TnMx17ha60e8NmbB9jqMtyq/zt0begi//AGIbM/dZm0/pOrcGaCqEFeVlzfT29yF1C5y+zifkjZhlPSBGlkWONcztuqvSOo4a1MX6uiSous0dvhfey8pjd7i6oW0d9WWERkKcqjxFHK+5/mVRxM/IVm/00EjrTqdw3R5OMrUV0nntum10OF7Pb8q0ltpY/wD2yArcWWVN/dpyM2On1H9XIitS2C71X5tbKuT0Yy68E8SNybHXdmStW3qu6saqvRVRxH6sj5cYZfKmsfJd+zl6kU/BHEn+BV3ZltUYfvFP9PaayP8AzaFiWvE/NPOS3q3KX93KUjxhh86a/wCQ9PXqQ8likjfLJGy6fOXuFGXokuK7C9prvzy2083pRmjYm1N2yrVpLTUNQzb2VGX5tiUteKLSu1GfhZYnYTisrmR/P2PlGdxXha84brOL3SlaPNvI/NZTA/kNhhKNRbovKMJpp4Z0vUPrEqMA4vjqJXaS2T/N1cWbd0L0ieNnq6O62umulDNtqapj2kci8llPmIrZW6RJrgja01t1cuB77UtxepfLQSO2bIzcw03i3QFeUnc0l449fdEjYXOx7JdCVmyGyPdlyn7unIJScXgns5Ldot00jXLq/o8fYPntrqsdbCuaily8iQ3/AHT8UyrLUKlnWjVpvDR4qQVSLiz5h4htFdY7tU2u5QtDV0zZZEYxrcomXwr9U0d/trYwsFP+NKRG43Ei/Tx9L0lIbyIqud20rVKepW6rQ6+a9GaxXoujLazyBUxSSRZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUoUvLdQ1VdWQ0tLC0k0rZY10c5hySbfkEbLqtwXcMcYuprHQrpVGbNPLl+ij6R9BMI2W24Xw7SWG1Q7OmpI8q+c3OY0DUHq+p8BYThWVdpdq1dpVv0fqzpG1OScXa472r2NKXhj/ACbBY2vZR3S6su9oGkLTOU5zSdpIOWS92hp2tzHtvwFhGpvE+Vqtly0UTfrJDN3S60dqt8tyuFQsNNAu0kduaQS176wKrH+MJazRmS202nZUkWbkr0v3ja+FtAd/cdrUXgjgwby6VGOF1Zp+ILvcL5dqm5XGdqirnk2kjMYcqblFJ2fkkopYSNdby8mSw/8A2zRfbx+8Thho/wAHibzVIPYd/tqh+8x+8fQOlpPwWL7NTn/HVXs4Un8kzpccpmvrRqvNKWozZmpsvKKeKnOI3MmS2Ea3xPzSniZskkCxcvd9Jsp5ZqNmyrVQs3R2il5OvLmos8vHmYDiY4ibItGsi7u8OJ80o67hylyYwjWeJjifmmycTHE1LbuhtNLxFhq33y3tQ3KnWaJvWXzlIn6zMIVWDsQy2+X5yB9Oaml6SE4mozlPCawvHcMASXRI809vbaL6PONz4T16dOurapLwyI6+touO5dSIyl3SzzQViTRSNHKjZldea3SPL4TxY6o1jqQnQnVwataEeNMMrbbnNlvdAuWTN+vXmsp1/aHzY1f4muGEMS0l8tsjJPBIv5OcvOUn5q+xjbMY4apL5bJFZJVXaRc6NucpyPi7Qe61e80V4ZdfknLC57RbZPmbWsg2hZZxnNJcMElkvWZXVo3VZFbdZW5LEKOE3qrbBd+a/wBqjZrJXvm5P0Ejc30SZWcxmKrPb8SYfq7Lc49pTVMTRsvRNh4d1iem3OX9D6oxbq3VeGPM+azFJuOtDBdwwPiipstarZVbNA/jY+kagysuk7bTnGpBVIPKZrkouLwykAHo8gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqKStVKoFUK5mykn+Crq2Wljjxxd4/nJV/AImXkr4w5fqE1dy40v3Gqn5u10LZpmbnt0SZVPs6alip4FVY4VVVVeiaVxZrat6fdaL8T6+yJOwt9z3y8jJbXe5Q2pj9uNuct2sm8oyG1G1XMqs2XpGP2/mnJ+EVrJhwrh+Sw2+T8b1sOVJFb6KNuU3pGdpumVL6vGjDz6+xZrVlTjlnOeFNrLa+XJcK2mo/FtM2apZW+lkOBSNu5SuWZpGbSzM2Zu7vMeLHb7Czp2VCNGmuSRrlao6knJlIAMktGVwz/btv+9xe8fR2ngj4nE2ZVVY13m9E+bFBUvSVUVRHy4nWRf9VN8xXrjx1iO1La627yJSfkZYNzMaxxJw/PWHTjGe1LOTOtLtUE+RJzWNrnwbhDaUsE3fa4L+op2zKrec3NOBYs4QmNrszx23RS2eDTyVgXMy/vMcfaR2bMzZjzkbM3dL+ncL6fYwWIbper/66HmrfVanR4RnrtjDE12kaS4XqumZulMxjFuFcsm0WsnVv79EmksirKTsacIrEYpfsYrnJ9WbdhzWHjGx1GiS3X2sXQrZtKPJmXSSo1Ba048fU8lruccdPd6aPMy6G3ZV6SkK8rZTqvBY0VDa57RsGy/SZvRy7xA8Q6Ra3dlOU4pNJtP4Mu0uJwmlnkTZ4qOK/wCRldiNkcA7VmzKOTENSmra3qON9Wd9WVd3ijHQdkpouvmsgteqTEVQ8kas1JJGq6eczckldEnKpfUorruX9zxXSUGfPZjyPZ/yHifRj5GnlS6Tq/B61iacEYnihrJG70V0irUr4tukcoU/VYsXFvC5pSpVOjPdObhLcj6UUtdDVU8VRTTLJFMu0jdeSynvtSM3Be1m5l8Db1UNys1BK3ukidrl+E4rrOk1NPuJU5fT5fBslvXjVhlF9tSramN25VtSJ2F/KNM146v6PWBhhqdVWO6UmaSml5y/V+iQeuNHPQ1ctHUxtHPA7RyJp5rKfRTbke+E3q2WphnxpaI1aVd6tiReUvSOg8Ia1s/2lZ8vy/8ARFX1ru8cSMmXdKD1Y8jo8lghgADyAAAAAAAAAAAAAAAAAAAAAAAAAAAAbDgzD1bifENHZ6BdG0nb5WbkqvOYw1NE0sqpGuZm+RV/vJWalMER4SsK1VZDH30qVzO2hd5V6JG6tqMdPoOf5n0RkW9B1ZL0Og4LsdDhfDtJZbdDs1ijVpG6Tc5jL7cx/GSnbnH686lebqVHls2BJRWEZRZxtzF7c86isjgp5KiWRY44Y2kkZuiW40HKSSRXKXNnljrFtDhLDs92uEmVV3YVXlNIQsxffKzEd+qrtXytJNO+be5q81Tadc+PJMYX5lgkZbbTbsEXNzdI51mOr8P6RHT6ClJeOXX29iCu7l1ZYXRApAJ8wwAAAAAAVFJmcJ0sNZiO2U9QueKSpRZE6S5ikpKKbYSy8GIK1UmvHqo1Z5VbwXp+T0mLyl1bat4GXZYRtubpPHm941KfGljBtbW8fBI/ZtT1IWWm211zqEpaClmqZpGyxrEubMxLXgy6q5sGwy4ixBGq3SpVY4YvELzs3nHRLTR2e0x7G1W+loYucsEKx+6ZDjnnGr67xhUvqDoW8NifX1Zm2umqnLdJ8zO8ZUq4yYBarzirjnnHPO7PPuyW3ozfGd4jjwyccw6bfTYLo5M0ryLUVarzV5pu2trWpa8E2llWTjF0mX5mCNuT5zdEhpiW8VV8u9VdK+RpKmplZ2bunSOCeG5xrd8uI4S6ETqN2tuyL5mLblHmVZik6k8Z5ECwACgLygq5qOqjqoJGjlibOraOkTD1L6wo8Y4fVZ5F76UmWOdOl5ykMsxseAsTVuFcQQXajbk7sqZuWpE6zpcNRt3DHiXQyLau6UvYnPt97LmKtv5xrOGcQUd/s8F0o2VopFX90yW3OQ1bWVKbhNYZPwkpLKMlt/OEkkcsMkMqrJHIrKyNzjG7cNOeIpwe6PUq+ZFbXxgDThK/NXUa5rXWszQ/Vt0TlxOXFllocUWGez18KskvJZv1bdIh1jLD9ZhvEFTaayPSskLtlbprzWOscP6sr6goSfjj/JCXlv2b3LozXwVMUmwPkYQABQAAAAAAAAAAAAAAAAAAAAAFWUqRdObQIzcdWWEpsTXpNpG3EYG/CH/lPFSrCjTc6jwkeox3NJG96gsDxyyLiW7U+aNcrUiNzuVve6d227GIpdjTUsdPTRxwwRrljVCvb+ccu1e8lf13LOUuhPUKSpxwuplNu3SG384xe184q2qkW6WS/kyW3844pr/x6y6XwvbKpl666e6bTrQxjHhmx/Nb1dPuwr0fOIy1081TVPUTyNJK7ZmdtPKNx4c0bxd6qrkunyRt7cbfBE8X07x5gG8ZyRQABQAAAAAAAzeD9OXFFob9rj94whlsK/JiO2af2lPePNTnCXwVXVE4lrlyryirjvnGsLXLlXe5qn6tccSrabU3vCNnhVWDaOOecOOecaytZm5I42WHZSXUudojZmrPONNx8uPqyjeHC90oaNW5zLlm9YvOOFXG+dmMmycrSqqqinj1PFRKawRSxth/FFrrtNRiKGo20jZtu7Zlb941mRfl/wAiZV2WjudDJR10MdRBJylZSOutfAzYerGrrfG2m2zPuL0Dpuj67TvMU5rbL+CDubXs3uXM50CrKUmwGEAAACtWKAVTwDp2pLHPg5eGt9bI3e2syqytyY26RJhanaZWVlytySDsbHeNR+OuPUq4duU3z8S/MO/6xeialxJpHeI94prxLr7kjZ3P5JHatv5w2/nGL2qn7t1ND7IlTJ7XpNumh64cHw4pw5LUQwr32plzRael5ptG384LOZVlczs6yqw6nmcFOLiyGlRBJDM8Uq5JEbuMuk8DtGvLBkayeEVqp91t6rjTm+cca08k6rZ3cLqiqkDX6tJ05bWUAAyS2AAAAAAAAAAAAAAAAAAAD2jTOyqvKAL2yW6outxioqWNnkkbR/8ALQSSwfZ6XDljit9Ou9ypn6TGn6qsLx2W28eqo81dOub5eYvRN623nGma7qDry7GD8K6/JLWdHs1ul1Mjtz82pjduNuaz2ZnJmT2pZ3a60tst89dUzZY4VzekeElSqrmZsqnE9auLe/NY1to2ZaKB/XYktJ03vlbL+ldSxcV1ThnzNfxriGqxJeJa6dtzN82nQUwDH7nPxm7p0WEIwioxXJEG228spAB6KAAAAAAAFQygFJ6RuyMrK2Vl/JpPMAGU783T9FyrO3YqW+XhPyXSsX/32MXmGYpsh6HrfL1NjocY4lo20NBeard5rtmXSdEwJrOlrKpKG9JGrvlWOePdzN5ynGMx6xOyqrLylbMpiXOn29zBxlBZPcK04vqStWuzc71Rx5ukalhuuaew000jb2zXMZBanzjnFa0VObh6E5Go2sszvHG6RaXyKnu9pqbbU5WWWPKubmmN4z5wapFKn2c1KPVFW9ywR5vFLJQXKehflQuy/wCpYMbNrLXLjCs87Kxq50+jUdSnGb80a/NYk0AAXDyAAAC/tddNb6uKqpWaOeJsysWBUGk1hlU8PJJrAOLI8T2nbZlWpiXLMn8xse1IxYLxDUYevS1kX0TbsqdJSQdruVPXUMVZTTLJFKuZd40LW9LdtU7SC8LJe1uO0WH1M3tz82pjduNuQW0zHJF9VLDU0slPOuaKRcrKR11lYZbD16kWJWajlbNE/wDKd82q9IxOKrZS32zz2+o6PzbNzWJrRb52lTEvpZi3VHtI8upGopMje7bUWq5S0NSjLJH/APUxx0BNSSkujIVrAAAAAAAAAAAAAAAAAKlAC6DoOq/C8dZMt2rt2GJs0St+sNcwjZZLzdI4V+iVs0zeadpoY4aOljpYFVY41y5SH1e+VGm6cH4mZlrQ3vczJtLmG1Ys9qNqaW4EoXiylW0LHalO1PLgDWNZ2I5KGh710eZp5V3mTmqcjkSZ97YyZvRO/SLDJJmeONm85T82VL1eHs1NistVo2tPZCHyYdW3dV5bI+bCXxcnqn7sJvFSeqSB2VL1eHs1Gwperw9mZf2/D9Ba7l7kf+Lz+Kf1SnYS+Kf1SQXF6Xq8PZjZUvV4ezUf6givyDuXuR+2E3ipPVKZI2TTvqy/6khViperw9mcw1vbNbxTLHCsfzPNMyy1SN1U2KOC1WtnTWcmigFSkqYpmMOWGsvWmVaRo10x8rMx43i0V1qk2dVCy/5802vVH9JXfum+1FNT1KtHPCsitu5WIi51N29fZJeEzKNt2sMrqcF7mkZTqN5wLb6hs1DI1LL0eUpqFywheqPeaHbL0kYzKN9QrLwyLM6E4vBrpSXc1DVQNlkgkVvRC01Q3Jp5NPoqZWV6lvay2yntTQvLOkK/Kztl+QyNDYLtXSZYKGb/AFZcpvmEcJrbJOOVzK1TzUy8gxbm8pUItt8/Q906MpmyWmJqa2wQtyo41Vi6zMfgNJn45OT8yZitqwfu0YNIx+FMmVV2jNlVVzMUjDLSK5OS6xH2mKJ/NVVNbymSxFU8cvVVVLyWkLWh/PYfTU3+jHbRin5Ig5vdM8thL4uT1T92M3in9U77Rx07UsX4LT/Rr+rPTYU/V4ezUhJ67CMmtpl9yz5kfNlL4t/VP3YzeKf1dJILZUvV4ezUbCl6vD2ann7fj+hjuT9SPuwl8U/qjYS+Kf1SQeyperw9mo2VL1eHs1Kf6gj+hnruPuR/SKZW+ik9U3vVjiOa31i2yuWTicnJ06V5LHRdhS9Xh7NT82VL1eH92MtXGtUq1NwnT5HqnauDymZVZd1d7mn7tSwWXKuUq2prGxeRn5yXu1G1LDalW1Gwoa7rIw4t4t7V1Mv4XAvN5ynFZUZZGXTo3tGn5SRTSK3KXMcw1lYe4vUNdaOP5iXlqq8k2vRL/clQqGBd0M+JGgA9JDzNjZHAAFAAAAAAAAAAVFxR00lTVJTxaMzu2X5DxjVmkVV5R0bAtqp6Cn49VtDxmT6P5xd1SzcVuypuSWS5ThveGbJhm3Q2e3x06Ku0/WNl5Rk9oWfGYesQ+sOM0/jo+0NMrQrVZuck8kvCUIrCZebQbQtOM0/jo/WPxqmn8dH2ha7tU/Syu+PqXm0G0LPjMPjo/WHGKfrEfaFO7VP0sr2kfUvNoNoWvGafrEfaDjVP1iPtCvdqn6WU3x9S62g2hZcap+sQ9oVcap/HR+sO71P0sb4+pd52G0LXjVP46PtBxmn8dH2iju9T9LKqUX5l1tDmWtVs14pvsToLVVP1iPtFOd6z5I5btAySK3zXNbMS2j0pwr5kscjFupJwwagxSAbQRhv+qT6Su9FToZzzVNyq5vROhc01DV1/uGStp9B+juAEY3gyeXkUtFG3KjVv3SlYoV5MMa/unop+ntTmvMJI/Afp+HnIAAPOA3gGs4+vC261vTo2aefd9FTJYivlLZqNmlk+db6NF5THIrxcZrnWSVVQ28zfIvRJzS9PnOXaT6IxbmuoraiybTvHtRfnkHpqW+Y9qL86i9NTZ2+TIxdTulHJ+Bw/Zqeu0MfS1NPxWL8Ih+j8Yp6cbp+sR9oaLVt6jm/CyajOOFzLzaDaFnxmn8dH6xVxmn8dH2ilvu1T9LK74+pdbQbQteNU/WI+0PzjVP46P1h3ep+ljfH1LvaDaFpxqn8dH6x+8Yp/HR9oO71P0sb4+pdbQbQtONU/jo/WHGqfx0frFO7VP0srvj6l3tBtC041T+Oj9Y/Gqqfx0frFe71P0spvj6l5tCiqWOpp5IZ96NlyspbLV0/WI+0KuNU/WI+0PUaNWLTUWHOLWMnJMU2iW0XBo20ZonZtm/8A/f6mFynY8QUNDdba0LTQ7T9Xvck5PcKWaiqGp58u0XotmNxsbh1qa3rDREVqeyXIsgAZZaAAAAAAAAAKlKtLd3T8q5fRKQVyCrdG6UgZZXK9CruaBulIG5jK9D93RmXolAG5lD0zeap+Zl6JQBkHpu6RunmVDcyuT93T9zeboKQMspkqzeboDNmUpAyMlJ+6Pyn4CgMtYr1W2aRpKWTLn5S6V5RuVt1gwvlW4UrL5yHORmMavZ0a/wBceZdhWlDodmosS2WqVcldCrNzW3TLRyxyLmjkVlOB5j3hqZovo5GX0WIypodKX0PBfV2/NHeVP04vS4jvFMuWKsk/ePfwuv3XP/Ex/sKoukkXo3cfQ7CUyMqrmbdXpHHmxZfmXK1cxjaq41lS2aaZmPUNDlnnLkJXixyR2C4X+00P09ZDm6KtmNSvmPZPnIbZCsat+tbeY0DMMxIUNKoUnlrLMaV1ORc1VVNUzbaeRpJOkzFs3KKQSSwuSMd8wVqUAFD1Z+7+UpzL0SgFcg9N0d3R0VKSkZZVnp3dHRUbp5lQywirdG6UgZYyvQq3R3NBSBuYyvQq3Ru/3lIGWMr0Kvk0H5mXolAGWD0zeap+c0/AMlCkAFAAAAAAAAAAACoADKX1pt1ddK9aKgppKqpk7uWJNG9pM14BYw8na7szxOrTg8SkkVUW+iNXYpM9eMK4gtFNxq52mppYM2XO67pTZsL3+8U2mqtVpqqqFWy541/SO1g1u3LHyNrzjBhcpSbV4A4y8na7szB3S2V9sqmpa+lkp51/Kj6N4rGrTn9Ek/3KuDXVFiAD0eQAAAAAAAAAAAAAAAVZikAFS6T9zFAAKswKQAAAACoG3arcLQ4vxQlnnqpKdWiaTaIq6eTl6R4qTjTi5y6IrGLk8I1Eq0aF7hIX/h6tf+PV3YqaPrd1b0eCLdSVVNcJqrbyZd9VXKYVHVrSvUVOnLLZenb1IrLRzBtBSVsUEi1gsAGetOFcRXej45brPVVNPmy7RF3cxdeAeMP0YdruzLTrU4vDkv8AlHpRk/I1cGWWw3Zrv3n73zcf8Rl3jJ+AOMPJ2u9UrKtTh9Ukv3ChJ9EasDPXbC2ILVSNWXCz1NLAraFaR1+TRpMG2g9RaksxeTy011KSruf5nrSR6JZ44207rPo0d077Q6hrdU0cFRpvlV3Zo1fdiXnKY11e0LRJ1pYyXadGVT6SP2U/O58ndO9XrUVb6Gz1dct6rJGghaRY9mu9lU4S6t3D1aXlC7i50nlFKlKVN4keYyhTserbVHSYtwpBepbrNTySsy5EjVlXKx6r3NK3hvqvCKU6bqPCOPZVKcpIX/h/tf8Aj1d2KnItY+HYsKYons8FQ1QsSq2dlytvKWbXUra6ltoyye6lCdNZkaqADMLIAAAAAAAAAKlKSpeUAdN4Nis2tq2qvipf4ZL3i27yVIa6h75a8OayaG63ip4vRxI6yPlzcpSTTa59Wub/AKij7FjSOKbW6q3MXRi2seRJ2U4Rg9zNV4UkGy1dq29+cqeXBRj2urupzL/38m9+6pheELrFwbibA60FiuuiqqeMK2TZsu6efBy1gYQwtgme3X666KOpatkkXRs2bdyqVha3f2K4bXvz08xvp94TzyO98UbokROEhua0K1fq4/dJG6Nc2rTR/wDEadixGXXte7ZiDWHW3Oz1Cz0bpGqPoXL3d088L2t1RuG60WljzF5UhKHhZz9ikqYpN5ZGAAFAAAAAAAAAAAAAAAAAAAAAAAAAVHVeC+mbWlEv7FL/ACnKlOucFVc2temX9kl/lMPU+VnUfsy9b/iIlPxbzTh3C0i2eH7X95b3SRGwOCcMWPZ2C0feWObcO1t2pwJe8jikRgYKfsh+KdW6sgiWnBjhV9VsTZf+7lOn8V6KqcQ4P2sPB2GdXiWu93Vaar408jJpjbTunQv6ZdW2b+34+xY5nq9lfTvpypwbjn3JujVpKmk3zORqu04TWzy/rGJD8VXNyVIxx4vw6uv/AEYkWu/FWbT8/l/lO4trl1aZu74Qr2LGfrdrdzjS7KDfh54yW7erTzLLNZ4T8LRaspWbrMXN84ie/wCUklwgdYeDsT6vnttkvGipquMRvk2bLu+qRukNk4fpVaVio1Vh5MG7lF1HtZ7UX55B6a/7k8bLTZbPQfdo/dUgdQ/nkP2i/wC59BbDBmsdv86mh91SC4znsp0/3/sZOn/mNdxpA3gndmy/9pJ7pBiYn5jqDLg27t+xTe6QEqOXpL/B0t1tP5Kaj9SPNSXPBtiz6qaFvrpveIjL+UmTwYYs2qG3t9fN7xk8VS22OfdFuw/FN6Wm80iDwiU2etS5L5kfuk09gQy4Sy5NbVyX6uP3SA4Nqb6817GVqCxTRzIAHRCIAAAAAAAAABUUgArzH7mU8z0XRvHrOQfh6c7LunUNVupPFWOJEqlha22tt7jU68pfNXnEm8EagsCYbiTTUUct2q+U09Rp7u96JA6lxFY6f4ZyzL0RlUbOpV6dCD1Nba6p/NaKpm9CFmK6y0XWki0zVVtrYk5zPAyr6x9IaOw2mjXLTW2jhXopCpy/hXwQx6nK5lhjVttHvKpD2XGdK7uoW8KeNzxnJk1NO2Qcs9CDrH4oYpN1ZGHpk+Tul5Da66eNZKejqZo9PPjiZlLRScXBQo6eTUpbWenjZtvPvNH9YRetapHS7dV3HKykZFtQdee1MhX3muv+GV3szlk8LJpZWzKy/ob5D6ZzUNLs2/BYeT4tT52axlXw8varydFXIYWh6/DVpTjGG3aXLm07BJ5ya2UlTFJsLWDDAAKAFS/KUlS8oAvKa31VVozU1PNMvO2UbN3D07y3b/DK7sGJN8B2CGey4g2kMcjLUx8pc3NJHLb6XqsPZqahqvF1PTrqVu6eWiRoWHbQUtx81u8t1/wyt9nYd5Lt/hlb7Ox9KWt9H1WHs1C2+l6rD2akd/r6l/6v5Lv2X/UfNbvNdf8ADa3sGLaammibLLFJG39zplPpo1vo25VLD2amAxNgLCt/o2pbrY6WZHzbyx5WX9490uPbZyxOm0UelvykfONly/lKTt+v/UnWYEbvxZ9tWWKRmXM29JA3neb5xxJtButrdUrqkqtJ5TI6rTdOW1hTsPBHXaa36Zf2KX+U48p2bge6P+clP9zn/lLGrvFhVfsz3bfiImUsBHnhqJlw9ZPvLElGiI58OKPLh2xfbt7pynhSblq0F8k5fJdi2RNf8oU/WLmgo6iurIqOliaaomZY40X8rMx2ZvBrh5ZuV5x6Q01RO2WGnkk9BcxKnVHwbrbFSxXTG0k01S2VkoYt1U9JjuNnwdhm1RrHb7HQ0+XowrmNSv8AjOztKjpwzJr06EhS0+c1mXI+dq2e7aV7ui2VvYMVd57r/hld2D//AIPpItuo1XKlLTqvmxqO99P1eHs1It/+Qaa60v5L/wBlf1HzZ02e6862VujR9gxZTR6U0/5H0jxNQ0q4duTcXh/NpP1a9E+b1Z9NJ6bGyaHri1anKShtxgwrm27DHPJ+0H59T/ar/ufRfDsH9X7b90i/hqfOm3f2hT/ar/ufSbDcebDtt+6Q/wANTXuPJYo0/wBzL0xZcjBawIv6j3v7lN7rHzyl/LpPo5rCi/qLffuE3usfOJ/0l7gWe60m/cpqXKSKFJscFWLNqbt7fXze8QnUnHwS1zalbf8AeJfeMzjF407Puizp6++OltAQk4UC5dcF0X6qP3SdKxEGeFP/AOtF1+xj901vgOe64qfBmakvu0cnAB08hQAAAAAAAAAVKUlSlV1BXGjNo3VJK8HPUrDcIoMWYyo24usmako3/W5ec5p3Bq1c+FmIFvFzVltFvkVm+vk6JMWN40jWONVWNVyqq81TS+KtelbRdtbvxeb9CTsLZS8cuhkIdnBGscUccca7qxouVVUqzmNqKyOCGSaeRY441zMzNlynJ6jXjaa7H1twvh6OOuWebZzVWZlX91TnVtp1zf7qlNbsc2yVlVjT5NnbNocj4WL5tTld9tGdM2uXMvROT8KiXNqhrvtozI0KG3UaT90ebqS7F/BChigqYpO4s1k9eaTl4Jsn/JO2/eZ/4hBvRySbHBSl7mpa3/eZ/wCIarxqt2m//SJHTfxf2OwTS/g7Hzl1jf8AXV7+9ye8fQySX5tt7mnzy1ifLje8t+1ye8QnAccOr8L/AAX9T6RNcAB0QhwAAAVLygp7QwSSuqIjMzNlXQuj8ukqlkJZJUcBuX8T4gX6+P3SSSucC4JmFb5hjDlyqrxSNScekjkhR+Vly9E7ft/OOM8V7KmpzcXlGx2PgopM1XWFrXwrgS5Q2+/yVEc00e0XZx5t01j/AIkdWvWq72Y57wt8G4ivF6pMRW2gkq6GCm2czR7zLvZuSRlkVlbeU2nReGNNvLKFWXOWOfMwq97WpTaS5E88N689XN8qVpor4tLK7ZV0VStHmOjLOskayRsrRtyWVt1j5jK+9mJ0cG+41VZqjtUlXI0jRq0as29ukXxNwxbafRVag31xhl+zvJVpbZo6ReKOju9rqbbcIVmpqmNo5FY+dusGwthnGVysb91uKTsitp/SvNPoe0+6Qi4UuVtcVzZVVdLKracvol/gS5qKrOi/pweNTinFSOWaOUdl4Hun/nNTfc5v5TjPOOwcEdsmuGm86kl/lN61fnZVV/SyLtXiqicO1I28OBs2G7F95b3SQSzkd+GpJmsFkX9pY5TwpBrVqb+SavvwWiLBJjgbYHpKh6nGlyjVmgfY0SsvJbpEaVJ4cHelW3an7DDF+shaZvOzbx0Di28nbadLY+cuRGWMFOrz8jpu0POoqYaaNpKmaOGNeU0jZVUtFlzENuEnrGvF8xnWWOkrJqe10LNCsSNlzdLN0jm2h6HPV6zjnCXNsmri4VGOSXbYzwirbNsSWnN0VqVYzqyq0atGysrbysp8x6B249Bl+T5xfePo3YZfxDQ/do/dM3iXhujpUISpybznqWLS5ddvKLvFDr4M3T7pJ7p81av84k9Nj6N4ol/q3cvu0nunzkq/pm9JjZeA44t6i+P8mHqf1oqt39oU32q/7n0pwy/9W7X90h/hqfNWg/PoPtV/3Po5hmf+rtr+6Q/w1LfHsc0qX7ldMeHIaxpP6g3/AO4S+6x835OToPoprCl/qHffuU3usfOuXlF/gVYtanyv7FNT5yiyhSc3BHb/AJK2/wC8y+8QZUm3wT5Mupm3r+0y+8Z3Gazp37otad+MdnWQgnwp2za6Lr9lH7pN2OUhDwo2/wCc110/VR+6azwFHFefwZmpP7tfJygAHUSEAAAAAAAAAKu5/mZnCdjrMQ4jorNRq23q5dmv/wB9JiF5Skh+Cvh5VjrMVVMe9m2EDMvJ6TGJqF3G0tpVW+nQuUqfaSwd4wTZ7fhXDtNZbbGqxRLvN0m5zGZaf5tpGZcqrmbM3NMU0+Y5Lwj8cSWXDS2Ohky1leuWRtDbyRnJbayraneJPrJ82T05xpU8ryNC1/626jEtZLh+x1EkNogbLIyt9O3O/dNJ1Jtl1oWJujUGmTNvG26m2y6ybI37QdW7pStLKVGksJL/AAQnaSqVVKROqSp3m9I5dwnpc2qWsX65TeZJ95vSOacJOXNquql+uU5do9LbqFP5Ji4eaL+CIzFJU2j5Sk7C0QB6rzSZnBel2ep2gX9pn/iEMv0aCXfBslyapaFfr5/4hrXF0d1hj+pGfYvFR/B12SfdbeICawNObG157nW5PeJzNU7reiQXxz/1hd/vMhD8Fw2Op8Ivag92DBMUlTA3wiikFQAP2NcxJTgtYCoe9640utPHM7sy0Ubrmy5ecRtjXk9wnDqwSnodXmH6eBd1aCJm9JlNe4lup0LTbTeHJ4M2xgpzy/I3zjOZebulpT3i3y1Cwx3KjaXxe2XMci4St+uFswF+L6hoWqZ1jkZWytlIqQ1tTS1S1UE8kc6tmzq28atpPDC1Cg6854b6GdXveyltwfQ/b5lytyW6RF/hQYApbPXLie1RrDTVbZamJeSsnSOy6q75VXnV/a7hWNmqZId5v/Ew3CAyT6q7qrqraY9GZfNLOjTradqSo/lbwz1XUatLd7ZIdNziafBsnyapLYvpEKm3SYvB4ly6rLYvpGz8YLNil7owLB4qHWOMkMuE82bW9cmXxcfuktWn3SIfCQkz61rh9nH7pA8G09l1N+xl3/Omc2XlHW+Cm+TW1SsvVZ/5Tki8o6pwYmy61aZtHVpTetS52lRezIu3X3iJk7cj/wAMeXaWOyfbsds25wfhdyZ7LZvtWObcNUtupU38kxeSzSZHJecTe4P12Wv1S2RkZc1PG0LZeblIPtyjt3BfxtDaLlLhmtmWOCtkVoGbmym8cSWTu7J7eq5kbY1VTqc/Mlfxnd5JEDhRYZksusCS5RL+CXJdpHu87nEp+Mmv6wsPW3GOGZ7TcFXM29BLl+jk6RovD2ofZ91ma5PqSlzB1o4RCCj0Za6n+0X3j6FWOf8AEdD9hH7pBjFWFbthLEKW+6Q5csnzcqruyb3NJp2OfLZaJc2b5iP3TYOMdtajRlB5XMxdPi4NpmQxJP8A1duX3aT3T56VH0un0tJPjEE+aw3Bf2aT3SBFT9M3pMXODIbaNT9jzqPNoqofzuH7Rf8Ac+hWHZ8uH7b90h/hqfPWi/PIfTX/AHJ7YfqfxDb/ALpD/DU88aQ3Uqf7/wBhpzw5Fxj6f+o97+5Se6fP6XlMTtx1P/Uu8/dJPdIIPp7ql7gyGy1mvcpqD8SKVJo8FeXLqdofvMvvELlJfcGOfLqnol+vl94yuLI7rDHui1YfinYtuQt4TDZtbdzb6qL3SXy1O6Q74RzZ9a1yb6uP3TXuCobbifwZeoP7tI5qADo5DgAAAAAAAAHtAjPKirymb5CZOruhWx4LtdtRVVY4czZeczbzESsIxRz4kt8UrbrTL7xLWOupY4VjWoj3d1fnFNZ4mU6lOFOK5dSQsmk3Jme4yvONExlq5sOKL5JdLnVVjSsqqqo26pn++FP1iPtFHfKn6xH2imr2kbi1nvppp/BmVHCfU0X+hTB/jq7N6RkMP6qMM2W+U10pJqza0zbSPM26bV3wp+sQ9oo74U/WI+0Uyp32oVE4uT5nlUqK8jOcZzHPeEJLm1b1a/WKbN3wh6xD2imi686uGXV9ULHNGzNIvJkUt6VaSjeQk4+YuJp03gjUxSVDKdJwQpXzSVXB6l2eq2iX6+f+IRVVc27ziVWqeBrdq9tVPpXLI0bSMvnMxAcTx3Wij6tGdZ/W2dA25z+4aqsHV1dLWVNNO0srZ5G2nONn4y3SPPj1PzaqHtFNLtXc0M9i2vgz5qE/qNU/ofwK3/Zzdow/odwL1Oo7Rja+Pw9Yj7RRx+HrEfaKZrvNRX5n/JZdGl6Gqf0P4F6rUdoen9EGA+pzdobPx+HrEfaKO+FP1iHtFPPfdRf5n/JVU6XojVP6IcC7uWjm7Q6DbVp7fQwUNMuWCCNYY1boquUxffCn8dH2ijvhT+Oj7RTHuHd3KUarbS+S5BU4dEVYwsNrxZbY7fdVZoI5NouVsu8ak2p/A/Uaj0tsbX3wp/HR9oo74w9Yj7RT1QrXttFQptpfuJRpzeWXuH6GhsdpgtdvVlggXLHmGIaChv8AaJ7VXrmpp9194su+FP1iHtFHfCn6xH2imOqVwqvbLOT3uhjCNUbVBgTqk37shumGbdb8PWeK00G7TR7yqzZspbd8Kfx0faKO+FP1iPtFL9xVvLiOyplr9zxHs4vKM61XukU+EI2fWZXt5qkj++FP1qHtFIz685Fl1iVrJIsi5V3lbMTHDNvKnXlleRj3s1KCNFOl8G1smsynb9nm905odD1AS7LWDBIzKq7CTlN6Jtl8m7aol6Mj6P1oldxk13GeF7Li+GCO8QtIsDZlytlPXvlT5fziHtFKe+NP1iHtFOaU6NehPfTTTXsTblCSwzVv6H8B9Tm/ekYqh1S4IhkWSGKojkXeVlk5LG098qXrEPaKO+VL1iHtFM13uovzf8lhU6SeTL0ci01LHCsjNs1y5nbePbjebdMF3wp+sQ9oo74U/WIe0UjXZVXJycXn4Mjel5l/fLfa75R8TutHDVRLyc68n0S8p3WCGOGPkRrlXnbphO+FP1iHtFKu+FP1iHtFKyt68o7GnhfI3RzkzNU0dTTvTyfRyLlbeOeyan8Cs2ZqGbNym+cNp74U/WIe0Ud8afrEPaKZVtK7tY7aWV/yW5bJ/Uaoup/A2hlZKOZWXe+kY6JRutNSxU8fJjVVX0VMJ3xp+sQ9opV3xp+sQ9opS5d3d4VXLx8lY9nH6eR642qc2D7v90k90hM5L7GFwp2wrdI+NQ5mpmXLtFIgy/l0G18MUnToTTWOZH3ry0UqSt4OU+z1X0a/Xy+8RSUkxqDq4YNXNPG9RGulaiTMrSLzjJ4hpupZ4S80eLN4qZOt8Z3WIncIJs+s64N9XH7pJTvjT9Yh7RSMevJ1l1iV0iSKy5Y+T6JCcLW86VaTa8jJvZboI0MAG7kYAAAAAAAAAeitpVsytlY9+OVfWpu0YtAVbT8hnBdccqusTevpHHKrrE3r6S1BTl6FcsuuOVXWJvX0jjlV1ib19JagcvQZZdccqusTevpDVNQ+jLJNIy9Fn0lqVZivL0GQXFDS1FZVx01NHtJZGyqv95bqZ3A+7iy2N9epSUtsW15Bc3g3LBurK4PcIqi+rHT06Nm2WbMzHbo5VjVY41yxquVVMa0+8UtU+caTf3FW8l4iUpU1TXIpxpdY7fhe4VTsy5YWVcvSIxyV1V1qozfp+dY6NrjxUtYi2OjkVolbaTsvS6Jy7MbDpFo6FHMlzZhXFTdLl5Fxxys61N2jDjlZ1qb12LUEry9Cxll1xuq61N67DjdT1mb12LUDCGWXXHKvrc3rsON1XWpu0YtQUwhll1xys63N6+kccq+tzeuxagYQyy643U9Zm9dhxuq61N67FqCuEMsuuOVnW5vX0jjlX1ub12LUFMIZZdcbqutTeux5ySNK+aSRmb+9mzHiD0ml0RQqblFcUro2ZHZW/vVu4eQKAuuOVXWJu0YcbqeszeuxagYXoVyy645VdYm9dhxyq6xN6+ktQML0GWXXHKrrE3r6Rxuq61N67FqBy9Bll1xuq61N67DjdT1mb12LUDCGWXXG6rrU3rsON1XWpvXYtQUwhll1xuq61N67DjdT1mb12LUFcIZZd8erMuXjE2X02Ldm3cpQCqaXRFMlRcR1VRHoypNIq9FX06C1BQrkvWrKrrE3aMeEkskjZnZmb+/SeIK59hlvqAAUKAAAAAAAAAAAAAAAAAAAAAFSmSw7Vx2+9UlZPm2cUmZspjVGYq1mOH5hPB2Gq1nWlVbZQ1EjGqYh1g3a4U7U9Ky0sTcrLymNJzBtJh07ChTeYovSrzaxkqZ2ZmZu7mY8wDLLIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QDEZRlMv4M4i8nbx7JJ8I8GcReTt49kk+EAxGUZTL+DOIvJ28eySfCPBnEXk7ePZJPhAMRlGUy/gziLydvHsknwjwZxF5O3j2ST4QD/2Q==" alt="شعار قناة القاهرة الثالثة" class="h-16 w-16 rounded-lg object-contain bg-black p-1" />
+            <div id="sheetStudioTag" class="font-bold text-black text-sm"></div>
+          </div>
+        </div>
+
+        <div class="text-center my-4">
+          <h2 class="text-xl font-extrabold underline underline-offset-4">حجز استوديو الهواء - الإنتاج</h2>
+          <div class="text-base font-bold mt-2">
+            ليوم : <span id="sheetDayName" class="px-2"></span>
+            الموافق : <span id="sheetDateFormatted" class="px-2"></span> م
+          </div>
+        </div>
+
+        <table class="official-table mt-3">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 30%;">البرنامج</th>
+              <th rowspan="2" style="width: 24%;">المخرج</th>
+              <th colspan="2" style="width: 22%;">التوقيت</th>
+              <th rowspan="2" style="width: 24%;">ملاحظات</th>
+            </tr>
+            <tr>
+              <th style="width: 11%;">من</th>
+              <th style="width: 11%;">إلى</th>
+            </tr>
+          </thead>
+          <tbody id="officialTableBody"></tbody>
+        </table>
+
+        <div class="grid grid-cols-3 gap-4 text-center mt-8 pt-2 text-sm font-bold">
+          <div>
+            <div>إدارة التنسيق المركزي</div>
+            <div class="mt-6 border-b border-dotted border-black w-36 mx-auto"></div>
+          </div>
+          <div>
+            <div>مشرف الإعداد والتنفيذ</div>
+            <div>والتنسيق والإيصال</div>
+            <div class="mt-4 border-b border-dotted border-black w-36 mx-auto"></div>
+          </div>
+          <div>
+            <div>رئيس القناة</div>
+            <div id="sheetChannelHead" class="text-xs font-semibold mt-1">محمد دنيا</div>
+            <div class="mt-4 border-b border-dotted border-black w-36 mx-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WEEKLY LIVE TEMPLATE & SETTINGS -->
+    <section id="view-template" class="hidden space-y-5 no-print">
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">جدول الهواء الأسبوعي الثابت (المستخرج من ملف الإكسيل)</h2>
+          <p class="text-xs text-slate-500">يتم تطبيق هذا الجدول تلقائياً على جميع أسابيع سنة 2027. يمكنك تعديل أو إضافة برامج ثابتة هنا.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnAddTemplateItem" class="bg-[#9a3412] hover:bg-[#7c2d12] text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> إضافة برنامج هواء ثابت
+          </button>
+          <button id="btnResetDefaults" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> استعادة بيانات الإكسيل
+          </button>
+        </div>
+      </div>
+
+      <!-- Day selector for template -->
+      <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 space-y-4">
+        <div id="templateDayTabs" class="flex flex-wrap gap-1.5"></div>
+        <div id="templateDayList" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <!-- Channel Metadata & Backup -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 space-y-3">
+          <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <i data-lucide="building-2" class="w-4 h-4 text-slate-600"></i>
+            <span>بيانات الكشف الرسمي</span>
+          </h3>
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">اسم القناة</label>
+              <input id="metaChannelInput" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">اسم رئيس القناة</label>
+              <input id="metaHeadInput" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">شعار القناة (اللوجو)</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="bg-[#f5efe6] hover:bg-[#eaddcc] text-[#4e342e] border border-[#cbb79f] text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer transition">
+                  اختيار صورة اللوجو
+                  <input id="inputLogoUpload" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button type="button" id="btnRemoveLogo" class="text-xs font-semibold text-red-700 hover:underline">إزالة اللوجو</button>
+              </div>
+            </div>
+            <button id="btnSaveMeta" class="bg-[#4e342e] hover:bg-[#3e2723] text-white text-xs font-bold px-4 py-2 rounded-lg transition">حفظ البيانات</button>
+          </div>
+        </div>
+
+        <div class="bg-[#fffdf9] rounded-2xl shadow-sm border border-[#e5d8c8] p-4 space-y-3">
+          <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4 text-slate-600"></i>
+            <span>النسخ الاحتياطي ونقل البيانات</span>
+          </h3>
+          <p class="text-xs text-slate-500">يتم حفظ جميع الحجوزات تلقائياً في متصفحك. يمكنك تحميل نسخة احتياطية أو استعادتها في أي وقت.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnExportJson" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="download" class="w-4 h-4"></i> تصدير نسخة احتياطية (JSON)
+            </button>
+            <label class="bg-[#6d4c41] hover:bg-[#4e342e] text-white text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4"></i> استيراد نسخة (JSON)
+              <input id="inputImportJson" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Modal (Add / Edit) -->
+  <div id="bookingModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="bg-[#3e2723] text-[#fffdf9] px-5 py-3.5 flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-base">إضافة حجز جديد</h3>
+        <button id="btnCloseModal" class="text-slate-300 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="p-5 space-y-4">
+        <input type="hidden" id="formMode" value="day" />
+        <input type="hidden" id="formBookingId" value="" />
+        <input type="hidden" id="formTemplateDay" value="" />
+
+        <div id="modalDateRow" class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التاريخ (2027)</label>
+            <input id="formDate" type="date" min="2027-01-01" max="2027-12-31" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الحجز</label>
+            <select id="formType" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="production">حجز استوديو الإنتاج (تصوير/تسجيل)</option>
+              <option value="live">حجز استوديو الهواء (بث مباشر)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الاستوديو</label>
+            <select id="formStudio" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="S7">ستوديو 7 (S7)</option>
+              <option value="S32">ستوديو 32 (S32)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التوقيت من</label>
+            <input id="formStart" type="time" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">التوقيت إلى</label>
+            <input id="formEnd" type="time" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Live Conflict Warning Box -->
+        <div id="conflictAlert" class="hidden rounded-xl bg-red-50 border border-red-300 p-3 text-xs text-red-800 space-y-1">
+          <div class="font-bold flex items-center gap-1.5 text-[#7c2d12]">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            <span>تنبيه: يوجد تعارض في التوقيت بنفس الاستوديو!</span>
+          </div>
+          <div id="conflictDetails"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم البرنامج</label>
+          <input id="formProgram" type="text" required placeholder="مثال: برنامج / بيت العيلة" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المخرج</label>
+          <input id="formDirector" type="text" placeholder="اسم المخرج أو فريق الإخراج" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات</label>
+          <textarea id="formNotes" rows="2" placeholder="رقم الديكور، معدات إضافية، ضيوف..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">إلغاء</button>
+          <button type="submit" id="btnSaveBooking" class="px-5 py-2 rounded-lg text-sm font-bold bg-[#6d4c41] hover:bg-[#4e342e] text-white shadow transition">حفظ الحجز</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- WhatsApp Message Paste & Parse Modal -->
+  <div id="whatsappModal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="bg-emerald-700 text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+          <h3 class="font-bold text-base">لصق رسالة واتساب من المُعد للحجز</h3>
+        </div>
+        <button id="btnCloseWaModal" class="text-emerald-100 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3.5">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          انسخ رسالة الحجز من الواتساب واضغط <strong>«لصق من الحافظة»</strong> أو الصقها في المربع بالأسفل، وسيقوم البرنامج تلقائياً باستخراج التاريخ، التوقيت، الاستوديو، اسم البرنامج، المخرج، والملاحظات.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnPasteClipboard" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+            <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+            <span>لصق من الحافظة</span>
+          </button>
+          <button type="button" id="btnFillWaExample" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+            تجربة مثال رسالة
+          </button>
+          <button type="button" id="btnClearWaText" class="text-xs font-semibold text-slate-500 hover:text-red-600 px-2 py-1.5 transition">
+            مسح
+          </button>
+        </div>
+
+        <textarea id="waMessageInput" rows="6" placeholder="الصق رسالة الواتساب هنا...
+مثال:
+حجز استوديو 7 يوم 12/1/2027
+البرنامج: بيت العيلة
+المخرج: سالي حسن
+التوقيت: من 12:00 إلى 14:00
+ملاحظات: تسجيل حلقة ضيفين" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed"></textarea>
+
+        <div id="waParsePreview" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 space-y-1"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" id="btnCancelWaModal" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">إلغاء</button>
+          <button type="button" id="btnParseAndFill" class="px-5 py-2 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>تحليل وتعبئة الحجز</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (In-page, no browser confirm()) -->
+  <div id="confirmModal" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-center gap-2.5 text-red-700">
+        <i data-lucide="alert-circle" class="w-6 h-6 shrink-0"></i>
+        <h3 id="confirmTitle" class="font-bold text-base text-slate-900">تأكيد الإجراء</h3>
+      </div>
+      <p id="confirmMessage" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnConfirmCancel" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100">تراجع</button>
+        <button id="btnConfirmOk" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-[#9a3412] hover:bg-[#7c2d12] text-white">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 left-5 bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">تم الحفظ</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'cairo_tv_studio_booking_2027_v1';
+      const DAY_START_MIN = 8 * 60;  // 08:00
+      const DAY_END_MIN = 24 * 60;   // 24:00
+      const MIN_FREE_GAP = 15;       // 15 mins minimum free slot
+
+      const MONTHS_AR = [
+        'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+        'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+      ];
+      // JS getDay(): 0=Sunday .. 6=Saturday
+      const DAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const WEEK_DISPLAY_ORDER = [6, 0, 1, 2, 3, 4, 5]; // Saturday -> Friday
+
+      // Grounded recurring live schedule extracted directly from ديسمبر2026.xlsx
+      const DEFAULT_WEEKLY_LIVE = {
+        6: [ // السبت
+          { id: 'tpl-6-1', studio: 'S7', start: '09:41', end: '11:31', program: 'صباح القاهرة', director: 'ريهاف إبراهيم - دعاء كامل - محمد زرد', notes: 'هواء مباشر' },
+          { id: 'tpl-6-2', studio: 'S32', start: '13:00', end: '13:55', program: 'لايف استايل', director: 'إيمان طلعت - عبير فخري - نيفين هلال', notes: 'هواء مباشر' },
+          { id: 'tpl-6-3', studio: 'S7', start: '15:04', end: '15:59', program: 'الكاميرا بين الناس', director: 'علاء عبد الرؤوف - محمد زرد', notes: 'هواء مباشر' },
+          { id: 'tpl-6-4', studio: 'S7', start: '19:30', end: '21:00', program: 'القاهرة هذا المساء', director: 'أحمد صديق - منى فودة - نهى مجدي - هند سلام', notes: 'هواء مباشر' },
+          { id: 'tpl-6-5', studio: 'S7', start: '21:40', end: '22:25', program: 'كايروتيوب', director: 'وليد الأتربي - أحمد حسن', notes: 'هواء مباشر' },
+          { id: 'tpl-6-6', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'شيماء رفيق - عمرو الشيخة', notes: 'هواء مباشر' }
+        ],
+        0: [ // الأحد
+          { id: 'tpl-0-1', studio: 'S7', start: '09:40', end: '11:30', program: 'صباح القاهرة', director: 'ريهاف إبراهيم', notes: 'هواء مباشر' },
+          { id: 'tpl-0-2', studio: 'S32', start: '12:59', end: '13:51', program: 'هي والحياة', director: 'نهلة عبد الله', notes: 'هواء مباشر' },
+          { id: 'tpl-0-3', studio: 'S7', start: '14:06', end: '14:51', program: 'عيادة ق3', director: 'جيهان ممدوح - هاني السيد', notes: 'هواء مباشر' },
+          { id: 'tpl-0-4', studio: 'S7', start: '15:07', end: '15:59', program: 'الكاميرا بين الناس', director: 'لبنى عبد الغفار - علي شعيب - نيفين حافظ', notes: 'هواء مباشر' },
+          { id: 'tpl-0-5', studio: 'S7', start: '17:00', end: '17:45', program: 'استشارة', director: 'جيهان ممدوح', notes: 'هواء مباشر' },
+          { id: 'tpl-0-6', studio: 'S7', start: '19:25', end: '20:55', program: 'القاهرة هذا المساء', director: 'هاني عطوة - أحمد بركات - علي شعيب', notes: 'هواء مباشر' },
+          { id: 'tpl-0-7', studio: 'S7', start: '21:36', end: '22:21', program: 'بانوراما رياضة', director: 'هاني السيد - جمال فؤاد', notes: 'هواء مباشر' },
+          { id: 'tpl-0-8', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'محمد حسن عبد الرحمن - محمد رمزي', notes: 'هواء مباشر' }
+        ],
+        1: [ // الإثنين
+          { id: 'tpl-1-1', studio: 'S7', start: '09:40', end: '11:30', program: 'صباح القاهرة', director: 'إيمان عمار - كوثر السنباطي - أحمد حسين', notes: 'هواء مباشر' },
+          { id: 'tpl-1-2', studio: 'S32', start: '13:00', end: '13:55', program: 'عيشها صح', director: 'إيمان أحمد - عمرو شيحة - هيام منصور', notes: 'هواء مباشر' },
+          { id: 'tpl-1-3', studio: 'S7', start: '15:07', end: '15:59', program: 'الكاميرا بين الناس', director: 'محمد عطية - حسام أبو العلا', notes: 'هواء مباشر' },
+          { id: 'tpl-1-4', studio: 'S7', start: '19:25', end: '20:55', program: 'القاهرة هذا المساء', director: 'محمد رضوان - مرفت رشاد - مروة ربيع - أماني محمود يس', notes: 'هواء مباشر' },
+          { id: 'tpl-1-5', studio: 'S7', start: '21:08', end: '21:53', program: 'صندوق الدنيا', director: 'وائل حسن - أحمد حسني', notes: 'هواء مباشر' },
+          { id: 'tpl-1-6', studio: 'S7', start: '22:07', end: '22:52', program: 'رياضة × رياضة', director: 'هاني درويش - نهلة سعيد - أحمد نايل', notes: 'هواء مباشر' },
+          { id: 'tpl-1-7', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'إبراهيم علوان - نهلة سعيد - مروة القاضي', notes: 'هواء مباشر' }
+        ],
+        2: [ // الثلاثاء
+          { id: 'tpl-2-1', studio: 'S7', start: '09:40', end: '11:30', program: 'صباح القاهرة', director: 'شيرين إبراهيم - سحر إبراهيم - رشا ناير - أحمد فتحي', notes: 'هواء مباشر' },
+          { id: 'tpl-2-2', studio: 'S32', start: '13:00', end: '13:52', program: 'بيت العز', director: 'فيفيان نبيل - منار سعد - نجى الجابري', notes: 'هواء مباشر' },
+          { id: 'tpl-2-3', studio: 'S7', start: '14:06', end: '14:51', program: 'عيادة ق3', director: 'جيهان ممدوح - هاني السيد', notes: 'هواء مباشر' },
+          { id: 'tpl-2-4', studio: 'S7', start: '15:07', end: '15:59', program: 'الكاميرا بين الناس', director: 'عبير نصر - علاء عبد الرؤوف', notes: 'هواء مباشر' },
+          { id: 'tpl-2-5', studio: 'S7', start: '16:47', end: '17:47', program: 'تحية للوطن', director: 'كمال الشرقاوي', notes: 'هواء مباشر' },
+          { id: 'tpl-2-6', studio: 'S7', start: '19:22', end: '20:52', program: 'القاهرة هذا المساء', director: 'هشام العراقي - هشام أنيس - وسام إبراهيم - مروة مصطفى', notes: 'هواء مباشر' },
+          { id: 'tpl-2-7', studio: 'S7', start: '21:32', end: '22:17', program: 'علماء من بلدي', director: 'عبير الحلبي', notes: 'هواء مباشر' },
+          { id: 'tpl-2-8', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'أشرف الهم - محمد البدري', notes: 'هواء مباشر' }
+        ],
+        3: [ // الأربعاء
+          { id: 'tpl-3-1', studio: 'S7', start: '09:41', end: '11:31', program: 'صباح القاهرة', director: 'وليد الأتربي - هبة السيد - سيلفيا عاطف', notes: 'هواء مباشر' },
+          { id: 'tpl-3-2', studio: 'S32', start: '13:00', end: '13:55', program: 'بيتي جنتي', director: 'سيلفيا عاطف - هبة السيد - عبير فخري', notes: 'هواء مباشر' },
+          { id: 'tpl-3-3', studio: 'S7', start: '15:04', end: '15:59', program: 'الكاميرا بين الناس', director: 'حسين عبد الغفار - حسام حسن - أحمد بكر', notes: 'هواء مباشر' },
+          { id: 'tpl-3-4', studio: 'S7', start: '19:26', end: '20:56', program: 'القاهرة هذا المساء', director: 'نصر التلباني - محمد شعيب - أحمد الأنصاري', notes: 'هواء مباشر' },
+          { id: 'tpl-3-5', studio: 'S7', start: '22:07', end: '22:52', program: 'رياضة × رياضة', director: 'أحمد الأنصاري - وليد عبد الرحيم', notes: 'هواء مباشر' },
+          { id: 'tpl-3-6', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'محمد البدري - أيمن فرج الله - رحاب فتحي', notes: 'هواء مباشر' }
+        ],
+        4: [ // الخميس
+          { id: 'tpl-4-1', studio: 'S7', start: '09:40', end: '11:30', program: 'صباح القاهرة', director: 'محمد شبانة - إيمان فرج - إيناس مفيد', notes: 'هواء مباشر' },
+          { id: 'tpl-4-2', studio: 'S32', start: '13:00', end: '13:55', program: 'عش الحب', director: 'حنان حسن - جيهان سنبل', notes: 'هواء مباشر' },
+          { id: 'tpl-4-3', studio: 'S7', start: '15:07', end: '15:59', program: 'الكاميرا بين الناس', director: 'جيهان سنبل - هانزادة عبد الرحمن - رشا الشربتلي', notes: 'هواء مباشر' },
+          { id: 'tpl-4-4', studio: 'S7', start: '17:00', end: '18:00', program: 'يلا يا شباب', director: 'حسين عبد الغفار - محمد شبانة - ميادة نصر', notes: 'هواء مباشر' },
+          { id: 'tpl-4-5', studio: 'S7', start: '19:25', end: '20:55', program: 'القاهرة هذا المساء', director: 'شيماء الأحمدي - ابتسام أنور - حازم حافظ', notes: 'هواء مباشر' },
+          { id: 'tpl-4-6', studio: 'S7', start: '21:10', end: '21:55', program: 'طرب', director: 'عبير متولي', notes: 'هواء مباشر' },
+          { id: 'tpl-4-7', studio: 'S7', start: '22:05', end: '22:50', program: 'رياضة × رياضة', director: 'أحمد الشرقاوي - أمير قويطة', notes: 'هواء مباشر' },
+          { id: 'tpl-4-8', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'عصام السيد - محمد سمير - رحاب فتحي', notes: 'هواء مباشر' }
+        ],
+        5: [ // الجمعة
+          { id: 'tpl-5-1', studio: 'S7', start: '10:00', end: '11:05', program: 'صباح القاهرة', director: 'حنان غانم - ولاء فوزي - أمنية أحمد', notes: 'هواء مباشر' },
+          { id: 'tpl-5-2', studio: 'S32', start: '15:04', end: '15:59', program: 'نص الدنيا', director: 'جيهان سنبل', notes: 'هواء مباشر' },
+          { id: 'tpl-5-3', studio: 'S7', start: '17:05', end: '18:55', program: 'حصاد مصر', director: 'وسام إبراهيم - وليد عبد الرحيم', notes: 'هواء مباشر' },
+          { id: 'tpl-5-4', studio: 'S7', start: '19:30', end: '21:00', program: 'القاهرة هذا المساء', director: 'محجوب سعدة - كمال الشرقاوي - سامح نبيل', notes: 'هواء مباشر' },
+          { id: 'tpl-5-5', studio: 'S7', start: '21:34', end: '22:24', program: 'مصر في أسبوع', director: 'ميادة نصار - سالم سنوسي - عمر بسيوني', notes: 'هواء مباشر' },
+          { id: 'tpl-5-6', studio: 'S7', start: '23:00', end: '23:55', program: 'أخبار القاهرة', director: 'عمرو طنطاوي - ميادة نصر', notes: 'هواء مباشر' }
+        ]
+      };
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      // Application State
+      let state = {
+        selectedDate: '2027-01-01',
+        currentMonth: 0, // 0..11 in 2027
+        activeTab: 'daily',
+        studioFilter: 'ALL',
+        templateDay: 6, // Saturday default in template view
+        weeklyLive: deepClone(DEFAULT_WEEKLY_LIVE),
+        customBookings: {}, // { '2027-01-01': [ { id, type, studio, start, end, program, director, notes } ] }
+        dayOverrides: {},   // { '2027-01-01': { 'tpl-5-1': { deleted: true } | { ...modified } } }
+        meta: {
+          channelName: 'قناة القاهرة (الثالثة)',
+          channelHead: 'محمد دنيا',
+          logoDataUrl: 'data:image/jpeg;base64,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'
+        }
+      };
+
+      let pendingConfirmAction = null;
+
+      // Persistence
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed.weeklyLive) state.weeklyLive = parsed.weeklyLive;
+            if (parsed.customBookings) state.customBookings = parsed.customBookings;
+            if (parsed.dayOverrides) state.dayOverrides = parsed.dayOverrides;
+            if (parsed.meta) state.meta = Object.assign(state.meta, parsed.meta);
+          }
+        } catch (e) {
+          // Ignore storage errors in sandboxed contexts
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            weeklyLive: state.weeklyLive,
+            customBookings: state.customBookings,
+            dayOverrides: state.dayOverrides,
+            meta: state.meta
+          }));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      // Time Helpers
+      function toMin(tStr) {
+        if (!tStr || !tStr.includes(':')) return 0;
+        const [h, m] = tStr.split(':').map(Number);
+        return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+      }
+
+      function fromMin(mins) {
+        const clamped = Math.max(0, Math.min(24 * 60, Math.round(mins)));
+        const h = Math.floor(clamped / 60);
+        const m = clamped % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function formatDuration(mins) {
+        if (mins <= 0) return '0 د';
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        if (h === 0) return m + ' د';
+        if (m === 0) return h + ' س';
+        return h + ' س ' + m + ' د';
+      }
+
+      function parseDate2027(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatArabicDate(dateStr) {
+        const dt = parseDate2027(dateStr);
+        return `${dt.getDate()} ${MONTHS_AR[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function getDayOfWeek(dateStr) {
+        return parseDate2027(dateStr).getDay(); // 0=Sun..6=Sat
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Core Domain Logic: Get all bookings for a specific date
+      function getDayBookings(dateStr) {
+        const dow = getDayOfWeek(dateStr);
+        const overrides = state.dayOverrides[dateStr] || {};
+        const tplList = state.weeklyLive[dow] || [];
+        const items = [];
+
+        tplList.forEach(t => {
+          const ov = overrides[t.id];
+          if (ov && ov.deleted) return;
+          const merged = ov ? Object.assign({}, t, ov) : Object.assign({}, t);
+          items.push({
+            id: merged.id,
+            type: 'live',
+            source: 'template',
+            studio: merged.studio,
+            start: merged.start,
+            end: merged.end,
+            program: merged.program,
+            director: merged.director || '',
+            notes: merged.notes || ''
+          });
+        });
+
+        const customs = state.customBookings[dateStr] || [];
+        customs.forEach(c => {
+          items.push(Object.assign({ source: 'custom' }, c));
+        });
+
+        items.sort((a, b) => toMin(a.start) - toMin(b.start));
+        return items;
+      }
+
+      // Compute free slots for a given studio on a date between 08:00 and 24:00
+      function getFreeSlotsForStudio(bookings, studio) {
+        const relevant = bookings
+          .filter(b => b.studio === studio)
+          .map(b => ({ s: Math.max(DAY_START_MIN, toMin(b.start)), e: Math.min(DAY_END_MIN, toMin(b.end)) }))
+          .filter(x => x.e > x.s)
+          .sort((a, b) => a.s - b.s);
+
+        // Merge overlapping intervals
+        const merged = [];
+        for (const iv of relevant) {
+          if (!merged.length || iv.s > merged[merged.length - 1].e) {
+            merged.push({ s: iv.s, e: iv.e });
+          } else {
+            merged[merged.length - 1].e = Math.max(merged[merged.length - 1].e, iv.e);
+          }
+        }
+
+        const free = [];
+        let cursor = DAY_START_MIN;
+        for (const iv of merged) {
+          if (iv.s - cursor >= MIN_FREE_GAP) {
+            free.push({ studio, startMin: cursor, endMin: iv.s, start: fromMin(cursor), end: fromMin(iv.s), dur: iv.s - cursor });
+          }
+          cursor = Math.max(cursor, iv.e);
+        }
+        if (DAY_END_MIN - cursor >= MIN_FREE_GAP) {
+          free.push({ studio, startMin: cursor, endMin: DAY_END_MIN, start: fromMin(cursor), end: fromMin(DAY_END_MIN), dur: DAY_END_MIN - cursor });
+        }
+        return free;
+      }
+
+      function findConflicts(dateStr, studio, startStr, endStr, excludeId) {
+        const s = toMin(startStr);
+        const e = toMin(endStr);
+        if (e <= s) return [];
+        const bookings = getDayBookings(dateStr);
+        return bookings.filter(b => {
+          if (b.id === excludeId) return false;
+          if (b.studio !== studio) return false;
+          const bs = toMin(b.start);
+          const be = toMin(b.end);
+          return s < be && e > bs;
+        });
+      }
+
+      // UI Helpers
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.remove('opacity-0', 'pointer-events-none');
+        el.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+
+      function openConfirm(title, msg, onOk) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = msg;
+        pendingConfirmAction = onOk;
+        const m = document.getElementById('confirmModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        pendingConfirmAction = null;
+      }
+
+      // Render Functions
+      function renderLogo() {
+        const url = state.meta && state.meta.logoDataUrl ? state.meta.logoDataUrl : '';
+        const hImg = document.getElementById('headerLogoImg');
+        const hFallback = document.getElementById('headerLogoFallback');
+        const sImg = document.getElementById('sheetLogoImg');
+        if (url) {
+          hImg.src = url;
+          hImg.classList.remove('hidden');
+          hFallback.classList.add('hidden');
+          sImg.src = url;
+          sImg.classList.remove('hidden');
+        } else {
+          hImg.classList.add('hidden');
+          hFallback.classList.remove('hidden');
+          sImg.classList.add('hidden');
+        }
+      }
+
+      function renderHeaderControls() {
+        renderLogo();
+        const sel = document.getElementById('globalMonthSelect');
+        if (sel.options.length === 0) {
+          MONTHS_AR.forEach((name, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${name} 2027`;
+            sel.appendChild(opt);
+          });
+        }
+        sel.value = String(state.currentMonth);
+        document.getElementById('globalDateInput').value = state.selectedDate;
+      }
+
+      function renderDailyView() {
+        const dateStr = state.selectedDate;
+        const dow = getDayOfWeek(dateStr);
+        document.getElementById('dailyDayBadge').textContent = DAYS_AR[dow];
+        document.getElementById('dailyDateTitle').textContent = formatArabicDate(dateStr);
+
+        const allBookings = getDayBookings(dateStr);
+        const studiosToShow = state.studioFilter === 'ALL' ? ['S7', 'S32'] : [state.studioFilter];
+        const filteredBookings = allBookings.filter(b => studiosToShow.includes(b.studio));
+
+        const liveItems = filteredBookings.filter(b => b.type === 'live');
+        const prodItems = filteredBookings.filter(b => b.type === 'production');
+
+        const liveMins = liveItems.reduce((acc, b) => acc + Math.max(0, toMin(b.end) - toMin(b.start)), 0);
+        const prodMins = prodItems.reduce((acc, b) => acc + Math.max(0, toMin(b.end) - toMin(b.start)), 0);
+
+        let allFreeSlots = [];
+        studiosToShow.forEach(st => {
+          allFreeSlots = allFreeSlots.concat(getFreeSlotsForStudio(allBookings, st));
+        });
+        const freeMins = allFreeSlots.reduce((acc, f) => acc + f.dur, 0);
+        const totalWindow = studiosToShow.length * (DAY_END_MIN - DAY_START_MIN);
+        const occupiedMins = Math.min(totalWindow, liveMins + prodMins);
+        const occPct = totalWindow > 0 ? Math.round((occupiedMins / totalWindow) * 100) : 0;
+
+        document.getElementById('kpiLive').textContent = formatDuration(liveMins);
+        document.getElementById('kpiLiveCount').textContent = `${liveItems.length} برامج هواء`;
+        document.getElementById('kpiProd').textContent = formatDuration(prodMins);
+        document.getElementById('kpiProdCount').textContent = `${prodItems.length} حجز إنتاج`;
+        document.getElementById('kpiFree').textContent = formatDuration(freeMins);
+        document.getElementById('kpiFreeSlots').textContent = `${allFreeSlots.length} فترة متاحة`;
+        document.getElementById('kpiOccupancy').textContent = `${occPct}%`;
+        document.getElementById('kpiOccupancyBar').style.width = `${occPct}%`;
+
+        // Render Timeline Axis (08:00 -> 23:00)
+        const axis = document.getElementById('timelineAxis');
+        axis.innerHTML = '';
+        for (let h = 8; h < 24; h++) {
+          const div = document.createElement('div');
+          div.textContent = `${String(h).padStart(2, '0')}:00`;
+          axis.appendChild(div);
+        }
+
+        // Render Timeline Tracks
+        const container = document.getElementById('timelineContainer');
+        container.innerHTML = '';
+        const span = DAY_END_MIN - DAY_START_MIN;
+
+        studiosToShow.forEach(st => {
+          const stBookings = allBookings.filter(b => b.studio === st);
+          const stFree = getFreeSlotsForStudio(allBookings, st);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-1';
+          const label = st === 'S7' ? 'ستوديو 7 (S7 — الهواء الرئيسي)' : 'ستوديو 32 (S32 — البرامج والأسرة)';
+          wrap.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>${label}</span>
+              <span class="text-emerald-700">${stFree.length} فترات فاضية (${formatDuration(stFree.reduce((a, x) => a + x.dur, 0))})</span>
+            </div>
+          `;
+
+          const track = document.createElement('div');
+          track.className = 'timeline-track';
+
+          // Free slot blocks (RTL: position from right!)
+          stFree.forEach(f => {
+            const rightPct = ((f.startMin - DAY_START_MIN) / span) * 100;
+            const widthPct = (f.dur / span) * 100;
+            const blk = document.createElement('div');
+            blk.className = 'timeline-block free-slot';
+            blk.style.right = `${rightPct}%`;
+            blk.style.width = `${widthPct}%`;
+            blk.title = `فترة فاضية (${st}): ${f.start} - ${f.end} (${formatDuration(f.dur)}) — اضغط للحجز`;
+            blk.innerHTML = widthPct > 6
+              ? `<span class="font-bold truncate">فاضي</span><span class="text-[10px] truncate">${formatDuration(f.dur)}</span>`
+              : '';
+            blk.addEventListener('click', () => {
+              openBookingModal({
+                mode: 'day',
+                date: dateStr,
+                type: 'production',
+                studio: st,
+                start: f.start,
+                end: f.end === '24:00' ? '23:55' : f.end
+              });
+            });
+            track.appendChild(blk);
+          });
+
+          // Booked blocks
+          stBookings.forEach(b => {
+            const sMin = Math.max(DAY_START_MIN, toMin(b.start));
+            const eMin = Math.min(DAY_END_MIN, toMin(b.end));
+            if (eMin <= sMin) return;
+            const rightPct = ((sMin - DAY_START_MIN) / span) * 100;
+            const widthPct = ((eMin - sMin) / span) * 100;
+            const blk = document.createElement('div');
+            blk.className = `timeline-block ${b.type}`;
+            blk.style.right = `${rightPct}%`;
+            blk.style.width = `${Math.max(widthPct, 1.5)}%`;
+            blk.title = `${b.program} (${b.start} - ${b.end}) | المخرج: ${b.director || 'غير محدد'}`;
+            blk.innerHTML = `<span class="font-bold truncate">${escapeHtml(b.program)}</span><span class="text-[10px] opacity-90 truncate">${b.start}-${b.end}</span>`;
+            blk.addEventListener('click', () => {
+              openBookingModal({ mode: 'day', date: dateStr, existing: b });
+            });
+            track.appendChild(blk);
+          });
+
+          wrap.appendChild(track);
+          container.appendChild(wrap);
+        });
+
+        // Render Free Slots Cards
+        const freeGrid = document.getElementById('freeSlotsGrid');
+        if (allFreeSlots.length === 0) {
+          freeGrid.innerHTML = `<div class="col-span-full text-center text-sm text-emerald-800 py-3 font-semibold">لا توجد فترات فاضية متاحة اليوم في الاستوديو المحدد.</div>`;
+        } else {
+          freeGrid.innerHTML = '';
+          allFreeSlots.forEach(f => {
+            const card = document.createElement('div');
+            card.className = 'bg-white border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-2 shadow-xs hover:border-emerald-400 transition';
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${f.studio === 'S7' ? 'bg-slate-800 text-white' : 'bg-purple-100 text-purple-800'}">${f.studio}</span>
+                  <span class="text-sm font-extrabold text-slate-900" dir="ltr">${f.start} – ${f.end}</span>
+                </div>
+                <div class="text-xs text-emerald-700 font-semibold mt-0.5">متاح لمدة ${formatDuration(f.dur)}</div>
+              </div>
+              <button class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                حجز سريع
+              </button>
+            `;
+            card.querySelector('button').addEventListener('click', () => {
+              openBookingModal({
+                mode: 'day',
+                date: dateStr,
+                type: 'production',
+                studio: f.studio,
+                start: f.start,
+                end: f.end === '24:00' ? '23:55' : f.end
+              });
+            });
+            freeGrid.appendChild(card);
+          });
+        }
+
+        // Render Live List & Production List
+        renderBookingList('liveListContainer', liveItems, dateStr, 'لا توجد برامج هواء مسجلة في هذا الاستوديو اليوم.');
+        renderBookingList('prodListContainer', prodItems, dateStr, 'لا توجد حجوزات إنتاج مسجلة اليوم — اضغط "+ إضافة إنتاج" أو اختر فترة فاضية.');
+
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderBookingList(containerId, items, dateStr, emptyText) {
+        const el = document.getElementById(containerId);
+        if (items.length === 0) {
+          el.innerHTML = `<div class="p-6 text-center text-xs sm:text-sm text-slate-400">${emptyText}</div>`;
+          return;
+        }
+        el.innerHTML = '';
+        items.forEach(b => {
+          const dur = Math.max(0, toMin(b.end) - toMin(b.start));
+          const row = document.createElement('div');
+          row.className = 'p-3.5 hover:bg-slate-50 transition flex items-center justify-between gap-3';
+          row.innerHTML = `
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${b.studio === 'S7' ? 'bg-slate-900 text-white' : 'bg-purple-100 text-purple-800'}">${b.studio}</span>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded" dir="ltr">${b.start} – ${b.end}</span>
+                <span class="text-[11px] text-slate-500">(${formatDuration(dur)})</span>
+                ${b.source === 'template' ? '<span class="text-[10px] bg-amber-50 text-amber-700 border border-amber-200 px-1.5 py-0.5 rounded">ثابت من الإكسيل</span>' : ''}
+              </div>
+              <div class="font-bold text-slate-900 text-sm">${escapeHtml(b.program)}</div>
+              <div class="text-xs text-slate-600"><span class="font-semibold">المخرج:</span> ${escapeHtml(b.director || '—')}</div>
+              ${b.notes ? `<div class="text-xs text-slate-500"><span class="font-semibold">ملاحظات:</span> ${escapeHtml(b.notes)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button class="btn-edit p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition" title="تعديل">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button class="btn-del p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition" title="حذف من هذا اليوم">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+          row.querySelector('.btn-edit').addEventListener('click', () => {
+            openBookingModal({ mode: 'day', date: dateStr, existing: b });
+          });
+          row.querySelector('.btn-del').addEventListener('click', () => {
+            openConfirm(
+              'حذف الحجز',
+              `هل تريد حذف "${b.program}" (${b.start} - ${b.end}) من يوم ${formatArabicDate(dateStr)}؟`,
+              () => {
+                deleteDayBooking(dateStr, b);
+                renderAll();
+                showToast('تم حذف الحجز بنجاح');
+              }
+            );
+          });
+          el.appendChild(row);
+        });
+      }
+
+      function deleteDayBooking(dateStr, booking) {
+        if (booking.source === 'template') {
+          if (!state.dayOverrides[dateStr]) state.dayOverrides[dateStr] = {};
+          state.dayOverrides[dateStr][booking.id] = { deleted: true };
+        } else {
+          const list = state.customBookings[dateStr] || [];
+          state.customBookings[dateStr] = list.filter(x => x.id !== booking.id);
+        }
+        saveState();
+      }
+
+      // Render Monthly Calendar View (2027)
+      function renderMonthlyView() {
+        const m = state.currentMonth;
+        document.getElementById('monthlyTitle').textContent = `${MONTHS_AR[m]} 2027`;
+
+        const firstDay = new Date(2027, m, 1);
+        const daysInMonth = new Date(2027, m + 1, 0).getDate();
+        // Saturday = index 0 in our grid
+        const startOffset = (firstDay.getDay() + 1) % 7;
+
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < startOffset; i++) {
+          const blank = document.createElement('div');
+          blank.className = 'min-h-[96px] rounded-xl bg-slate-50/70 border border-dashed border-slate-200';
+          grid.appendChild(blank);
+        }
+
+        let monthLiveTotal = 0;
+        let monthProdTotal = 0;
+        let monthFreeMinsS7 = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `2027-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const bookings = getDayBookings(dateStr);
+          const liveCount = bookings.filter(b => b.type === 'live').length;
+          const prodCount = bookings.filter(b => b.type === 'production').length;
+          const freeS7 = getFreeSlotsForStudio(bookings, 'S7').reduce((a, x) => a + x.dur, 0);
+
+          monthLiveTotal += liveCount;
+          monthProdTotal += prodCount;
+          monthFreeMinsS7 += freeS7;
+
+          const isSelected = dateStr === state.selectedDate;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = `text-right min-h-[96px] rounded-xl border p-2 flex flex-col justify-between transition hover:shadow-md ${
+            isSelected
+              ? 'border-blue-600 bg-blue-50/70 ring-2 ring-blue-500/30'
+              : 'border-slate-200 bg-white hover:border-slate-400'
+          }`;
+          cell.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-sm font-extrabold ${isSelected ? 'text-blue-700' : 'text-slate-800'}">${d}</span>
+              ${prodCount > 0 ? `<span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">${prodCount} إنتاج</span>` : ''}
+            </div>
+            <div class="space-y-1 w-full mt-2">
+              <div class="text-[11px] font-semibold text-red-700 bg-red-50 rounded px-1.5 py-0.5 truncate">
+                هواء: ${liveCount} برامج
+              </div>
+              <div class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 rounded px-1.5 py-0.5 truncate">
+                فاضي S7: ${formatDuration(freeS7)}
+              </div>
+            </div>
+          `;
+          cell.addEventListener('click', () => {
+            state.selectedDate = dateStr;
+            switchTab('daily');
+          });
+          grid.appendChild(cell);
+        }
+
+        document.getElementById('monthKpiLive').textContent = String(monthLiveTotal);
+        document.getElementById('monthKpiProd').textContent = String(monthProdTotal);
+        document.getElementById('monthKpiFree').textContent = formatDuration(Math.round(monthFreeMinsS7 / daysInMonth));
+      }
+
+      // Render Official Printable Sheet
+      function renderPrintView() {
+        const dateStr = state.selectedDate;
+        const dow = getDayOfWeek(dateStr);
+        const dt = parseDate2027(dateStr);
+        const printStudio = document.getElementById('printStudioSelect').value;
+
+        document.getElementById('sheetChannelName').textContent = state.meta.channelName || 'قناة القاهرة (الثالثة)';
+        document.getElementById('sheetChannelHead').textContent = state.meta.channelHead || 'محمد دنيا';
+        document.getElementById('sheetDayName').textContent = DAYS_AR[dow];
+        document.getElementById('sheetDateFormatted').textContent = `${dt.getDate()} / ${dt.getMonth() + 1} / ${dt.getFullYear()}`;
+        document.getElementById('sheetStudioTag').textContent =
+          printStudio === 'ALL' ? 'ستوديو 7 + ستوديو 32' : (printStudio === 'S7' ? 'ستوديو 7 (S7)' : 'ستوديو 32 (S32)');
+
+        let bookings = getDayBookings(dateStr);
+        if (printStudio !== 'ALL') {
+          bookings = bookings.filter(b => b.studio === printStudio);
+        }
+
+        const liveItems = bookings.filter(b => b.type === 'live');
+        const prodItems = bookings.filter(b => b.type === 'production');
+
+        const tbody = document.getElementById('officialTableBody');
+        tbody.innerHTML = '';
+
+        // Section 1: Live Studio
+        tbody.innerHTML += `<tr class="section-banner"><td colspan="5">حجز استوديو الهواء</td></tr>`;
+        liveItems.forEach(b => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="font-bold text-right">${escapeHtml(b.program)} <span class="text-xs font-normal">(${b.studio})</span></td>
+              <td class="text-right">${escapeHtml(b.director || '')}</td>
+              <td dir="ltr">${b.start}</td>
+              <td dir="ltr">${b.end}</td>
+              <td class="text-right">${escapeHtml(b.notes || '')}</td>
+            </tr>
+          `;
+        });
+        const liveBlankRows = Math.max(2, 10 - liveItems.length);
+        for (let i = 0; i < liveBlankRows; i++) {
+          tbody.innerHTML += `<tr class="empty-row"><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+
+        // Section 2: Production Studio
+        tbody.innerHTML += `<tr class="section-banner"><td colspan="5">حجز استوديو الإنتاج</td></tr>`;
+        prodItems.forEach(b => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="font-bold text-right">${escapeHtml(b.program)} <span class="text-xs font-normal">(${b.studio})</span></td>
+              <td class="text-right">${escapeHtml(b.director || '')}</td>
+              <td dir="ltr">${b.start}</td>
+              <td dir="ltr">${b.end}</td>
+              <td class="text-right">${escapeHtml(b.notes || '')}</td>
+            </tr>
+          `;
+        });
+        const prodBlankRows = Math.max(3, 10 - prodItems.length);
+        for (let i = 0; i < prodBlankRows; i++) {
+          tbody.innerHTML += `<tr class="empty-row"><td></td><td></td><td></td><td></td><td></td></tr>`;
+        }
+      }
+
+      // Render Weekly Live Template View
+      function renderTemplateView() {
+        const tabs = document.getElementById('templateDayTabs');
+        tabs.innerHTML = '';
+        WEEK_DISPLAY_ORDER.forEach(dow => {
+          const btn = document.createElement('button');
+          const active = state.templateDay === dow;
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+            active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+          }`;
+          const count = (state.weeklyLive[dow] || []).length;
+          btn.textContent = `${DAYS_AR[dow]} (${count})`;
+          btn.addEventListener('click', () => {
+            state.templateDay = dow;
+            renderTemplateView();
+          });
+          tabs.appendChild(btn);
+        });
+
+        const list = document.getElementById('templateDayList');
+        const items = (state.weeklyLive[state.templateDay] || []).slice().sort((a, b) => toMin(a.start) - toMin(b.start));
+        if (items.length === 0) {
+          list.innerHTML = `<div class="p-6 text-center text-sm text-slate-400">لا توجد برامج هواء ثابتة لهذا اليوم.</div>`;
+        } else {
+          list.innerHTML = '';
+          items.forEach(t => {
+            const row = document.createElement('div');
+            row.className = 'py-3 flex items-center justify-between gap-3';
+            row.innerHTML = `
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${t.studio === 'S7' ? 'bg-slate-900 text-white' : 'bg-purple-100 text-purple-800'}">${t.studio}</span>
+                  <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded" dir="ltr">${t.start} – ${t.end}</span>
+                  <span class="font-bold text-sm text-slate-900">${escapeHtml(t.program)}</span>
+                </div>
+                <div class="text-xs text-slate-500">المخرج: ${escapeHtml(t.director || '—')}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button class="tpl-edit p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50" title="تعديل">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button class="tpl-del p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50" title="حذف من الثوابت">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            `;
+            row.querySelector('.tpl-edit').addEventListener('click', () => {
+              openBookingModal({ mode: 'template', templateDay: state.templateDay, existing: t });
+            });
+            row.querySelector('.tpl-del').addEventListener('click', () => {
+              openConfirm(
+                'حذف من ثوابت الأسبوع',
+                `هل تريد حذف "${t.program}" من جدول الهواء الثابت لكل يوم ${DAYS_AR[state.templateDay]} في 2027؟`,
+                () => {
+                  state.weeklyLive[state.templateDay] = state.weeklyLive[state.templateDay].filter(x => x.id !== t.id);
+                  saveState();
+                  renderAll();
+                  showToast('تم تحديث جدول الهواء الثابت');
+                }
+              );
+            });
+            list.appendChild(row);
+          });
+        }
+
+        document.getElementById('metaChannelInput').value = state.meta.channelName || '';
+        document.getElementById('metaHeadInput').value = state.meta.channelHead || '';
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Modal Logic
+      function openBookingModal(opts) {
+        const mode = opts.mode || 'day';
+        const existing = opts.existing || null;
+
+        document.getElementById('formMode').value = mode;
+        document.getElementById('formBookingId').value = existing ? existing.id : '';
+        document.getElementById('formTemplateDay').value = mode === 'template' ? String(opts.templateDay) : '';
+
+        const dateRow = document.getElementById('modalDateRow');
+        if (mode === 'template') {
+          dateRow.classList.add('hidden');
+          document.getElementById('modalTitle').textContent = existing
+            ? `تعديل برنامج هواء ثابت — يوم ${DAYS_AR[opts.templateDay]}`
+            : `إضافة برنامج هواء ثابت — يوم ${DAYS_AR[opts.templateDay]}`;
+        } else {
+          dateRow.classList.remove('hidden');
+          document.getElementById('modalTitle').textContent = existing ? 'تعديل حجز استوديو' : 'إضافة حجز جديد';
+        }
+
+        document.getElementById('formDate').value = opts.date || state.selectedDate;
+        document.getElementById('formType').value = existing ? (existing.type || 'live') : (opts.type || 'production');
+        document.getElementById('formStudio').value = existing ? existing.studio : (opts.studio || 'S7');
+        document.getElementById('formStart').value = existing ? existing.start : (opts.start || '11:30');
+        document.getElementById('formEnd').value = existing ? existing.end : (opts.end || '13:00');
+        document.getElementById('formProgram').value = existing ? existing.program : '';
+        document.getElementById('formDirector').value = existing ? (existing.director || '') : '';
+        document.getElementById('formNotes').value = existing ? (existing.notes || '') : '';
+
+        updateModalConflictCheck();
+
+        const modal = document.getElementById('bookingModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function closeBookingModal() {
+        const modal = document.getElementById('bookingModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function updateModalConflictCheck() {
+        const mode = document.getElementById('formMode').value;
+        const alertBox = document.getElementById('conflictAlert');
+        const details = document.getElementById('conflictDetails');
+        const start = document.getElementById('formStart').value;
+        const end = document.getElementById('formEnd').value;
+        const studio = document.getElementById('formStudio').value;
+        const excludeId = document.getElementById('formBookingId').value;
+
+        if (!start || !end) {
+          alertBox.classList.add('hidden');
+          return;
+        }
+        if (toMin(end) <= toMin(start)) {
+          alertBox.classList.remove('hidden');
+          details.textContent = 'وقت النهاية يجب أن يكون بعد وقت البداية.';
+          return;
+        }
+
+        if (mode === 'day') {
+          const dateStr = document.getElementById('formDate').value;
+          const conflicts = findConflicts(dateStr, studio, start, end, excludeId);
+          if (conflicts.length > 0) {
+            alertBox.classList.remove('hidden');
+            details.innerHTML = conflicts.map(c =>
+              `<div>• يتعارض مع <strong>${escapeHtml(c.program)}</strong> (${c.type === 'live' ? 'هواء' : 'إنتاج'}) من ${c.start} إلى ${c.end}</div>`
+            ).join('');
+          } else {
+            alertBox.classList.add('hidden');
+          }
+        } else {
+          alertBox.classList.add('hidden');
+        }
+      }
+
+      // Switch Tabs
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        ['daily', 'monthly', 'print', 'template'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        renderHeaderControls();
+        if (state.activeTab === 'daily') renderDailyView();
+        else if (state.activeTab === 'monthly') renderMonthlyView();
+        else if (state.activeTab === 'print') renderPrintView();
+        else if (state.activeTab === 'template') renderTemplateView();
+      }
+
+      // Export Month CSV (UTF-8 BOM for Arabic Excel)
+      function exportMonthCsv() {
+        const m = state.currentMonth;
+        const daysInMonth = new Date(2027, m + 1, 0).getDate();
+        const rows = [['التاريخ', 'اليوم', 'النوع', 'الاستوديو', 'البرنامج', 'المخرج', 'من', 'إلى', 'ملاحظات']];
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `2027-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const dowName = DAYS_AR[getDayOfWeek(dateStr)];
+          const bookings = getDayBookings(dateStr);
+          bookings.forEach(b => {
+            rows.push([
+              dateStr,
+              dowName,
+              b.type === 'live' ? 'استوديو الهواء' : 'استوديو الإنتاج',
+              b.studio,
+              b.program,
+              b.director || '',
+              b.start,
+              b.end,
+              b.notes || ''
+            ]);
+          });
+        }
+
+        const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `حجوزات_استوديو_${MONTHS_AR[m]}_2027.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`تم تصدير جدول ${MONTHS_AR[m]} 2027 بنجاح`);
+      }
+
+      // WhatsApp Message Parser (Arabic & English digits, dates, times, studio, program, director, notes)
+      function normalizeArabicDigits(str) {
+        const ar = '٠١٢٣٤٥٦٧٨٩';
+        const fa = '۰۱۲۳۴۵۶۷۸۹';
+        return String(str || '').replace(/[٠-٩]/g, d => ar.indexOf(d)).replace(/[۰-۹]/g, d => fa.indexOf(d));
+      }
+
+      function parseWhatsappMessage(rawText) {
+        const text = normalizeArabicDigits(rawText).trim();
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+        // 1. Date extraction (DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD, DD/MM, or Arabic month name)
+        let dateStr = state.selectedDate;
+        const isoMatch = text.match(/\b(202[6-9])[\/-](\d{1,2})[\/-](\d{1,2})\b/);
+        const dmyMatch = text.match(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](202[6-9]|2[6-9]))?\b/);
+        if (isoMatch) {
+          const m = Math.min(12, Math.max(1, Number(isoMatch[2])));
+          const d = Math.min(31, Math.max(1, Number(isoMatch[3])));
+          dateStr = `2027-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        } else if (dmyMatch) {
+          const d = Math.min(31, Math.max(1, Number(dmyMatch[1])));
+          const m = Math.min(12, Math.max(1, Number(dmyMatch[2])));
+          dateStr = `2027-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        } else {
+          for (let i = 0; i < MONTHS_AR.length; i++) {
+            const re = new RegExp('(\\d{1,2})\\s+' + MONTHS_AR[i]);
+            const mm = text.match(re);
+            if (mm) {
+              const d = Math.min(31, Math.max(1, Number(mm[1])));
+              dateStr = `2027-${String(i + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+              break;
+            }
+          }
+        }
+
+        // 2. Studio extraction (S7 / S32)
+        let studio = 'S7';
+        if (/(?:s\s*32|ستوديو\s*32|استوديو\s*32|استديو\s*32|ستديو\s*32|\b32\b)/i.test(text)) {
+          studio = 'S32';
+        } else if (/(?:s\s*7|ستوديو\s*7|استوديو\s*7|استديو\s*7|ستديو\s*7)/i.test(text)) {
+          studio = 'S7';
+        }
+
+        // 3. Type extraction (live vs production)
+        let type = 'production';
+        if (/(?:هواء|بث مباشر|على الهواء|استوديو الهواء)/i.test(text) && !/(?:إنتاج|انتاج|تسجيل|تصوير إنتاج)/i.test(text)) {
+          type = 'live';
+        }
+
+        // 4. Time range extraction
+        function normalizeTimePart(hStr, mStr, periodStr) {
+          let h = Number(hStr);
+          const m = mStr ? Number(mStr) : 0;
+          const p = (periodStr || '').trim();
+          if (/(?:م|مساء|مساءً|عصرا|عصراً|ظهرا|ظهراً|pm)/i.test(p)) {
+            if (h >= 1 && h <= 11) h += 12;
+          } else if (/(?:ص|صباحا|صباحاً|am)/i.test(p)) {
+            if (h === 12) h = 0;
+          } else if (h >= 1 && h <= 7) {
+            // In studio working hours (08:00-24:00), 1..7 without AM/PM usually means PM (13:00..19:00)
+            h += 12;
+          }
+          h = Math.max(0, Math.min(23, h));
+          return `${String(h).padStart(2, '0')}:${String(Math.max(0, Math.min(59, m))).padStart(2, '0')}`;
+        }
+
+        let start = '11:30';
+        let end = '13:00';
+        const timeRangeRe = /(?:من\s*)?(\d{1,2})(?::(\d{2}))?\s*(ص|صباحا|صباحاً|م|مساء|مساءً|ظهرا|ظهراً|عصرا|عصراً|am|pm)?\s*(?:إلى|الى|حتى|لـ|ل|-)\s*(\d{1,2})(?::(\d{2}))?\s*(ص|صباحا|صباحاً|م|مساء|مساءً|ظهرا|ظهراً|عصرا|عصراً|am|pm)?/i;
+        const tm = text.match(timeRangeRe);
+        if (tm) {
+          start = normalizeTimePart(tm[1], tm[2], tm[3] || tm[6]);
+          end = normalizeTimePart(tm[4], tm[5], tm[6] || tm[3]);
+          if (toMin(end) <= toMin(start)) {
+            const endH = Math.min(23, Math.floor(toMin(end) / 60) + 12);
+            const endM = toMin(end) % 60;
+            if (endH * 60 + endM > toMin(start)) {
+              end = `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
+            }
+          }
+        }
+
+        // 5. Program, Director, Notes extraction
+        let program = '';
+        let director = '';
+        let notes = '';
+
+        for (const line of lines) {
+          const progM = line.match(/^(?:اسم\s*)?(?:البرنامج|برنامج)\s*[:\/-]?\s*(.+)$/);
+          if (progM && !program) {
+            program = progM[1].trim();
+            continue;
+          }
+          const dirM = line.match(/^(?:اسم\s*)?(?:المخرج|مخرج|إخراج|اخراج)\s*[:\/-]?\s*(.+)$/);
+          if (dirM && !director) {
+            director = dirM[1].trim();
+            continue;
+          }
+          const noteM = line.match(/^(?:ملاحظات|ملاحظة|التفاصيل|تفاصيل)\s*[:\/-]?\s*(.+)$/);
+          if (noteM && !notes) {
+            notes = noteM[1].trim();
+            continue;
+          }
+        }
+
+        // Inline fallback if single-line WhatsApp message
+        if (!program) {
+          const inlineProg = text.match(/(?:البرنامج|برنامج)\s*[:\/-]?\s*([^\n،,-]+)/);
+          if (inlineProg) program = inlineProg[1].trim();
+        }
+        if (!director) {
+          const inlineDir = text.match(/(?:المخرج|مخرج|إخراج|اخراج)\s*[:\/-]?\s*([^\n،,-]+)/);
+          if (inlineDir) director = inlineDir[1].trim();
+        }
+        if (!notes) {
+          const inlineNote = text.match(/(?:ملاحظات|ملاحظة)\s*[:\/-]?\s*([^\n]+)/);
+          if (inlineNote) notes = inlineNote[1].trim();
+        }
+        if (!notes) {
+          notes = 'محجوز عبر رسالة واتساب';
+        }
+
+        return { date: dateStr, type, studio, start, end, program, director, notes };
+      }
+
+      function openWhatsappModal() {
+        const m = document.getElementById('whatsappModal');
+        document.getElementById('waParsePreview').classList.add('hidden');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(() => document.getElementById('waMessageInput').focus(), 50);
+      }
+
+      function closeWhatsappModal() {
+        const m = document.getElementById('whatsappModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+
+      // Event Wiring
+      function bindEvents() {
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        document.getElementById('globalMonthSelect').addEventListener('change', e => {
+          const m = Number(e.target.value);
+          state.currentMonth = m;
+          const dt = parseDate2027(state.selectedDate);
+          const maxD = new Date(2027, m + 1, 0).getDate();
+          const newD = Math.min(dt.getDate(), maxD);
+          state.selectedDate = `2027-${String(m + 1).padStart(2, '0')}-${String(newD).padStart(2, '0')}`;
+          renderAll();
+        });
+
+        document.getElementById('globalDateInput').addEventListener('change', e => {
+          if (!e.target.value) return;
+          if (!e.target.value.startsWith('2027-')) {
+            showToast('يرجى اختيار تاريخ داخل سنة 2027');
+            e.target.value = state.selectedDate;
+            return;
+          }
+          state.selectedDate = e.target.value;
+          state.currentMonth = parseDate2027(state.selectedDate).getMonth();
+          renderAll();
+        });
+
+        document.getElementById('btnPrevDay').addEventListener('click', () => {
+          const dt = parseDate2027(state.selectedDate);
+          dt.setDate(dt.getDate() - 1);
+          if (dt.getFullYear() === 2027) {
+            state.selectedDate = formatDateStr(dt);
+            state.currentMonth = dt.getMonth();
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnNextDay').addEventListener('click', () => {
+          const dt = parseDate2027(state.selectedDate);
+          dt.setDate(dt.getDate() + 1);
+          if (dt.getFullYear() === 2027) {
+            state.selectedDate = formatDateStr(dt);
+            state.currentMonth = dt.getMonth();
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnPrevMonth').addEventListener('click', () => {
+          if (state.currentMonth > 0) {
+            state.currentMonth--;
+            state.selectedDate = `2027-${String(state.currentMonth + 1).padStart(2, '0')}-01`;
+            renderAll();
+          }
+        });
+
+        document.getElementById('btnNextMonth').addEventListener('click', () => {
+          if (state.currentMonth < 11) {
+            state.currentMonth++;
+            state.selectedDate = `2027-${String(state.currentMonth + 1).padStart(2, '0')}-01`;
+            renderAll();
+          }
+        });
+
+        document.querySelectorAll('.studio-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.studioFilter = btn.dataset.studio;
+            document.querySelectorAll('.studio-pill').forEach(p => p.classList.toggle('active', p.dataset.studio === state.studioFilter));
+            renderDailyView();
+          });
+        });
+
+        document.getElementById('btnQuickAdd').addEventListener('click', () => {
+          openBookingModal({ mode: 'day', date: state.selectedDate, type: 'production' });
+        });
+
+        document.getElementById('btnWhatsappModal').addEventListener('click', openWhatsappModal);
+        document.getElementById('btnCloseWaModal').addEventListener('click', closeWhatsappModal);
+        document.getElementById('btnCancelWaModal').addEventListener('click', closeWhatsappModal);
+        document.getElementById('whatsappModal').addEventListener('click', e => {
+          if (e.target.id === 'whatsappModal') closeWhatsappModal();
+        });
+
+        document.getElementById('btnPasteClipboard').addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+              const clip = await navigator.clipboard.readText();
+              if (clip) {
+                document.getElementById('waMessageInput').value = clip;
+                showToast('تم لصق الرسالة من الحافظة');
+                return;
+              }
+            }
+          } catch (err) {
+            // Fallback below
+          }
+          document.getElementById('waMessageInput').focus();
+          showToast('اضغط Ctrl+V (أو لصق مطول على الموبايل) داخل المربع');
+        });
+
+        document.getElementById('btnFillWaExample').addEventListener('click', () => {
+          document.getElementById('waMessageInput').value =
+            'حجز استوديو 7 يوم 12/1/2027\nالبرنامج: بيت العيلة\nالمخرج: سالي حسن\nالتوقيت: من 12:00 إلى 14:00\nملاحظات: تسجيل حلقة ضيفين وديكور أ';
+        });
+
+        document.getElementById('btnClearWaText').addEventListener('click', () => {
+          document.getElementById('waMessageInput').value = '';
+          document.getElementById('waParsePreview').classList.add('hidden');
+        });
+
+        document.getElementById('btnParseAndFill').addEventListener('click', () => {
+          const raw = document.getElementById('waMessageInput').value.trim();
+          if (!raw) {
+            showToast('يرجى لصق رسالة الواتساب أولاً');
+            return;
+          }
+          const parsed = parseWhatsappMessage(raw);
+          closeWhatsappModal();
+          openBookingModal({
+            mode: 'day',
+            date: parsed.date,
+            type: parsed.type,
+            studio: parsed.studio,
+            start: parsed.start,
+            end: parsed.end
+          });
+          document.getElementById('formProgram').value = parsed.program;
+          document.getElementById('formDirector').value = parsed.director;
+          document.getElementById('formNotes').value = parsed.notes;
+          updateModalConflictCheck();
+          showToast('تم استخراج بيانات رسالة الواتساب — راجعها واضغط حفظ');
+        });
+
+        document.querySelectorAll('.quick-add-type').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openBookingModal({ mode: 'day', date: state.selectedDate, type: btn.dataset.quickType });
+          });
+        });
+
+        document.getElementById('btnAddTemplateItem').addEventListener('click', () => {
+          openBookingModal({ mode: 'template', templateDay: state.templateDay, type: 'live' });
+        });
+
+        document.getElementById('btnCloseModal').addEventListener('click', closeBookingModal);
+        document.getElementById('btnCancelModal').addEventListener('click', closeBookingModal);
+        document.getElementById('bookingModal').addEventListener('click', e => {
+          if (e.target.id === 'bookingModal') closeBookingModal();
+        });
+
+        ['formDate', 'formStudio', 'formStart', 'formEnd'].forEach(id => {
+          document.getElementById(id).addEventListener('change', updateModalConflictCheck);
+          document.getElementById(id).addEventListener('input', updateModalConflictCheck);
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const mode = document.getElementById('formMode').value;
+          const existingId = document.getElementById('formBookingId').value;
+          const studio = document.getElementById('formStudio').value;
+          const start = document.getElementById('formStart').value;
+          const end = document.getElementById('formEnd').value;
+          const program = document.getElementById('formProgram').value.trim();
+          const director = document.getElementById('formDirector').value.trim();
+          const notes = document.getElementById('formNotes').value.trim();
+
+          if (toMin(end) <= toMin(start)) {
+            showToast('خطأ: وقت النهاية يجب أن يكون بعد وقت البداية');
+            return;
+          }
+
+          if (mode === 'template') {
+            const dow = Number(document.getElementById('formTemplateDay').value);
+            if (!state.weeklyLive[dow]) state.weeklyLive[dow] = [];
+            if (existingId) {
+              const idx = state.weeklyLive[dow].findIndex(x => x.id === existingId);
+              if (idx >= 0) {
+                state.weeklyLive[dow][idx] = { id: existingId, studio, start, end, program, director, notes };
+              }
+            } else {
+              state.weeklyLive[dow].push({
+                id: 'tpl-' + dow + '-' + Date.now(),
+                studio, start, end, program, director, notes
+              });
+            }
+            saveState();
+            closeBookingModal();
+            renderAll();
+            showToast('تم حفظ برنامج الهواء الثابت');
+            return;
+          }
+
+          // Day booking mode
+          const dateStr = document.getElementById('formDate').value;
+          const type = document.getElementById('formType').value;
+
+          if (existingId && existingId.startsWith('tpl-')) {
+            if (!state.dayOverrides[dateStr]) state.dayOverrides[dateStr] = {};
+            state.dayOverrides[dateStr][existingId] = { studio, start, end, program, director, notes };
+          } else if (existingId) {
+            const list = state.customBookings[dateStr] || [];
+            const idx = list.findIndex(x => x.id === existingId);
+            if (idx >= 0) {
+              list[idx] = { id: existingId, type, studio, start, end, program, director, notes };
+            } else {
+              if (!state.customBookings[dateStr]) state.customBookings[dateStr] = [];
+              state.customBookings[dateStr].push({ id: existingId, type, studio, start, end, program, director, notes });
+            }
+          } else {
+            if (!state.customBookings[dateStr]) state.customBookings[dateStr] = [];
+            state.customBookings[dateStr].push({
+              id: 'bk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+              type, studio, start, end, program, director, notes
+            });
+          }
+
+          state.selectedDate = dateStr;
+          state.currentMonth = parseDate2027(dateStr).getMonth();
+          saveState();
+          closeBookingModal();
+          renderAll();
+          showToast('تم حفظ الحجز بنجاح');
+        });
+
+        document.getElementById('printStudioSelect').addEventListener('change', renderPrintView);
+        document.getElementById('btnPrintSheet').addEventListener('click', () => window.print());
+        document.getElementById('btnExportCsv').addEventListener('click', exportMonthCsv);
+
+        document.getElementById('inputLogoUpload').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            state.meta.logoDataUrl = ev.target.result;
+            saveState();
+            renderLogo();
+            showToast('تم حفظ شعار القناة بنجاح');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnRemoveLogo').addEventListener('click', () => {
+          state.meta.logoDataUrl = '';
+          saveState();
+          renderLogo();
+          showToast('تمت إزالة الشعار');
+        });
+
+        document.getElementById('btnSaveMeta').addEventListener('click', () => {
+          state.meta.channelName = document.getElementById('metaChannelInput').value.trim() || 'قناة القاهرة (الثالثة)';
+          state.meta.channelHead = document.getElementById('metaHeadInput').value.trim() || 'محمد دنيا';
+          saveState();
+          showToast('تم حفظ بيانات الكشف الرسمي');
+        });
+
+        document.getElementById('btnResetDefaults').addEventListener('click', () => {
+          openConfirm(
+            'استعادة جدول الإكسيل الأصلي',
+            'سيتم استعادة جدول الهواء الأسبوعي الأصلي المستخرج من ملف الإكسيل (لن يتم حذف حجوزات الإنتاج المضافة يدوياً).',
+            () => {
+              state.weeklyLive = deepClone(DEFAULT_WEEKLY_LIVE);
+              state.dayOverrides = {};
+              saveState();
+              renderAll();
+              showToast('تمت استعادة جدول الهواء الأصلي');
+            }
+          );
+        });
+
+        document.getElementById('btnExportJson').addEventListener('click', () => {
+          const dataStr = JSON.stringify({
+            version: 1,
+            year: 2027,
+            weeklyLive: state.weeklyLive,
+            customBookings: state.customBookings,
+            dayOverrides: state.dayOverrides,
+            meta: state.meta
+          }, null, 2);
+          const blob = new Blob([dataStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'نسخة_احتياطية_حجوزات_استوديو_2027.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('تم تحميل النسخة الاحتياطية');
+        });
+
+        document.getElementById('inputImportJson').addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed.weeklyLive) state.weeklyLive = parsed.weeklyLive;
+              if (parsed.customBookings) state.customBookings = parsed.customBookings;
+              if (parsed.dayOverrides) state.dayOverrides = parsed.dayOverrides;
+              if (parsed.meta) state.meta = parsed.meta;
+              saveState();
+              renderAll();
+              showToast('تم استيراد النسخة الاحتياطية بنجاح');
+            } catch (err) {
+              showToast('تعذر قراءة الملف — تأكد أنه ملف JSON صحيح');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+        document.getElementById('btnConfirmOk').addEventListener('click', () => {
+          const fn = pendingConfirmAction;
+          closeConfirm();
+          if (fn) fn();
+        });
+      }
+
+      // Init
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
